@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Mosque Donation Admin Dashboard</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#13ec5b",
+                        "background-light": "#f6f8f6",
+                        "background-dark": "#102216",
+                    },
+                    fontFamily: {
+                        "display": ["Inter"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "1rem",
+                        "lg": "2rem",
+                        "xl": "3rem",
+                        "full": "9999px"
+                    },
+                },
+            },
+        }
+    </script>
+<style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .active-nav {
+            background-color: #13ec5b;
+            color: white !important;
+        }
+        .active-nav span {
+            color: white !important;
+        }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark font-display text-slate-900">
+<div class="flex min-h-screen">
+<!-- Sidebar -->
+<aside class="w-72 bg-white dark:bg-slate-900 border-r border-slate-200 dark:border-slate-800 flex flex-col fixed h-full transition-all">
+<div class="p-6 flex items-center gap-3">
+<div class="size-10 bg-primary rounded-xl flex items-center justify-center text-white shadow-lg shadow-primary/20">
+<span class="material-symbols-outlined text-2xl">mosque</span>
+</div>
+<div>
+<h1 class="text-lg font-bold tracking-tight text-slate-900 dark:text-white">MosquePay</h1>
+<p class="text-xs text-slate-500 font-medium">Admin Central</p>
+</div>
+</div>
+<nav class="flex-1 px-4 mt-4 space-y-2">
+<a class="flex items-center gap-3 px-4 py-3 rounded-xl active-nav transition-all" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="font-medium text-sm">Dashboard</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-xl text-slate-600 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800 transition-all" href="#">
+<span class="material-symbols-outlined">verified_user</span>
+<span class="font-medium text-sm">Verifikasi Masjid</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-xl text-slate-600 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800 transition-all" href="#">
+<span class="material-symbols-outlined">campaign</span>
+<span class="font-medium text-sm">Campaign</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-xl text-slate-600 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800 transition-all" href="#">
+<span class="material-symbols-outlined">receipt_long</span>
+<span class="font-medium text-sm">Transaksi</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-xl text-slate-600 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800 transition-all" href="#">
+<span class="material-symbols-outlined">group</span>
+<span class="font-medium text-sm">User</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-xl text-slate-600 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800 transition-all" href="#">
+<span class="material-symbols-outlined">history</span>
+<span class="font-medium text-sm">Audit Log</span>
+</a>
+</nav>
+<div class="p-6 border-t border-slate-100 dark:border-slate-800">
+<div class="bg-primary/5 rounded-2xl p-4">
+<p class="text-xs font-semibold text-primary uppercase tracking-wider mb-2">System Status</p>
+<div class="flex items-center gap-2">
+<div class="size-2 rounded-full bg-primary animate-pulse"></div>
+<span class="text-xs text-slate-600 font-medium">All systems operational</span>
+</div>
+</div>
+</div>
+</aside>
+<!-- Main Content -->
+<main class="flex-1 ml-72">
+<!-- Header -->
+<header class="h-20 bg-white/80 dark:bg-slate-900/80 backdrop-blur-md border-b border-slate-200 dark:border-slate-800 px-8 flex items-center justify-between sticky top-0 z-10">
+<div class="flex items-center gap-4 flex-1 max-w-xl">
+<div class="relative w-full">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-slate-400">search</span>
+<input class="w-full bg-slate-100 dark:bg-slate-800 border-none rounded-full py-2.5 pl-10 pr-4 text-sm focus:ring-2 focus:ring-primary/50 transition-all" placeholder="Search campaign, masjid, or transaction ID..." type="text"/>
+</div>
+</div>
+<div class="flex items-center gap-6">
+<button class="relative p-2 text-slate-500 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-full transition-all">
+<span class="material-symbols-outlined">notifications</span>
+<span class="absolute top-2 right-2 size-2 bg-red-500 rounded-full border-2 border-white dark:border-slate-900"></span>
+</button>
+<div class="h-8 w-px bg-slate-200 dark:bg-slate-800 mx-2"></div>
+<div class="flex items-center gap-3 cursor-pointer group">
+<div class="text-right">
+<p class="text-sm font-bold text-slate-900 dark:text-white group-hover:text-primary transition-colors">Ahmad Ridwan</p>
+<p class="text-xs text-slate-500 font-medium">Super Admin</p>
+</div>
+<div class="size-10 rounded-full bg-slate-200 border-2 border-white shadow-sm overflow-hidden bg-center bg-no-repeat bg-cover" data-alt="Professional admin headshot avatar" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuCYc1TTZkuLPRybo9N3DX4q7wNH9eRmkpvJXhoVa5WqHg6RrFuQflWELR37ZC97rM1qD4KpxTA9j0UDbcmZmTLL3FsQ5SkN3RdDlttPFcFwjwDlWw5lPfoCubLk5kJylo1Hxy5xVEyIhbJn0Qoi8Gf0XTp-vQNoFFjO93BMO4Q0Z6TimBXI-0vF5eRBxeSgJNhSTuzQfO2b3mP-H01zYJQ3duXjVVhQpPdA4kwAdDgr8zt9GFFVsWH5FOYHYgEFuK7A6HM8HmS64ESe')"></div>
+</div>
+</div>
+</header>
+<div class="p-8 max-w-7xl mx-auto">
+<div class="mb-8">
+<h2 class="text-2xl font-bold text-slate-900 dark:text-white">Dashboard Overview</h2>
+<p class="text-slate-500 font-medium">Welcome back, Ahmad. Here's what's happening today.</p>
+</div>
+<!-- Summary Cards -->
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-10">
+<div class="bg-white dark:bg-slate-900 p-6 rounded-xl border border-slate-100 dark:border-slate-800 shadow-sm hover:shadow-md transition-all group">
+<div class="flex justify-between items-start mb-4">
+<div class="size-12 bg-primary/10 rounded-xl flex items-center justify-center text-primary group-hover:bg-primary group-hover:text-white transition-all">
+<span class="material-symbols-outlined">mosque</span>
+</div>
+<span class="flex items-center text-xs font-bold text-primary bg-primary/10 px-2 py-1 rounded-full">+12%</span>
+</div>
+<p class="text-sm font-medium text-slate-500">Masjid Terdaftar</p>
+<h3 class="text-2xl font-bold text-slate-900 dark:text-white mt-1">1,284</h3>
+</div>
+<div class="bg-white dark:bg-slate-900 p-6 rounded-xl border border-slate-100 dark:border-slate-800 shadow-sm hover:shadow-md transition-all group">
+<div class="flex justify-between items-start mb-4">
+<div class="size-12 bg-blue-500/10 rounded-xl flex items-center justify-center text-blue-500 group-hover:bg-blue-500 group-hover:text-white transition-all">
+<span class="material-symbols-outlined">campaign</span>
+</div>
+<span class="flex items-center text-xs font-bold text-blue-500 bg-blue-500/10 px-2 py-1 rounded-full">+5.2%</span>
+</div>
+<p class="text-sm font-medium text-slate-500">Campaign Aktif</p>
+<h3 class="text-2xl font-bold text-slate-900 dark:text-white mt-1">456</h3>
+</div>
+<div class="bg-white dark:bg-slate-900 p-6 rounded-xl border border-slate-100 dark:border-slate-800 shadow-sm hover:shadow-md transition-all group">
+<div class="flex justify-between items-start mb-4">
+<div class="size-12 bg-amber-500/10 rounded-xl flex items-center justify-center text-amber-500 group-hover:bg-amber-500 group-hover:text-white transition-all">
+<span class="material-symbols-outlined">payments</span>
+</div>
+<span class="flex items-center text-xs font-bold text-amber-500 bg-amber-500/10 px-2 py-1 rounded-full">+18%</span>
+</div>
+<p class="text-sm font-medium text-slate-500">Total Dana</p>
+<h3 class="text-2xl font-bold text-slate-900 dark:text-white mt-1">Rp 2.41B</h3>
+</div>
+<div class="bg-white dark:bg-slate-900 p-6 rounded-xl border border-slate-100 dark:border-slate-800 shadow-sm hover:shadow-md transition-all group">
+<div class="flex justify-between items-start mb-4">
+<div class="size-12 bg-emerald-500/10 rounded-xl flex items-center justify-center text-emerald-500 group-hover:bg-emerald-500 group-hover:text-white transition-all">
+<span class="material-symbols-outlined">account_balance_wallet</span>
+</div>
+<span class="flex items-center text-xs font-bold text-red-500 bg-red-500/10 px-2 py-1 rounded-full">-2.4%</span>
+</div>
+<p class="text-sm font-medium text-slate-500">Transaksi Hari Ini</p>
+<h3 class="text-2xl font-bold text-slate-900 dark:text-white mt-1">892</h3>
+</div>
+</div>
+<!-- Urgent Campaigns Section -->
+<div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-100 dark:border-slate-800 shadow-sm overflow-hidden">
+<div class="p-6 border-b border-slate-100 dark:border-slate-800 flex justify-between items-center">
+<div>
+<h3 class="text-lg font-bold text-slate-900 dark:text-white">Campaign Hampir Selesai</h3>
+<p class="text-sm text-slate-500 font-medium">Campaigns reaching over 80% of their target funding.</p>
+</div>
+<button class="bg-slate-100 dark:bg-slate-800 hover:bg-primary/10 hover:text-primary transition-all text-slate-600 px-4 py-2 rounded-full text-xs font-bold">View All Campaigns</button>
+</div>
+<div class="p-6 space-y-6">
+<!-- Campaign Item 1 -->
+<div class="flex flex-col md:flex-row items-center gap-6 p-4 rounded-2xl hover:bg-slate-50 dark:hover:bg-slate-800/50 transition-all border border-transparent hover:border-slate-100 dark:hover:border-slate-800">
+<div class="w-full md:w-48 aspect-video rounded-xl bg-center bg-no-repeat bg-cover shadow-inner" data-alt="Traditional mosque under renovation construction" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuBsFN1HV3oPK4F11PwXw0GGJX-c52N7zx6TbiDmA3sJQjqSYLO7mjNwyu35OuO05TytCN44CAidsUcgomctzvxC-GlIqWapLO03NfqGjabdlz51CQkyIf5Z0kFBV8dUiKimNhdT1Mh3zE1TLw6ije8c31kEVFK0XYY0bQCwQz8iNPW7Z5w5zJcBTFkxLCww6hjbRSG1jwN1fIRF-8yjFZEkGjkRTZuOwB3vqXC34e2UQhlB0DDGzeUVPODfdVGlxzVcAwnDpvKD0xeI')"></div>
+<div class="flex-1 w-full">
+<div class="flex justify-between items-start mb-2">
+<div>
+<h4 class="font-bold text-slate-900 dark:text-white">Pembangunan Masjid Al-Ikhlas Tahap II</h4>
+<p class="text-xs text-slate-500 font-medium">Masjid Al-Ikhlas • Bandung, Jawa Barat</p>
+</div>
+<div class="text-right">
+<span class="text-primary font-bold text-lg">92%</span>
+<p class="text-[10px] uppercase font-bold text-slate-400 tracking-wider">Collected</p>
+</div>
+</div>
+<div class="w-full h-3 bg-slate-100 dark:bg-slate-800 rounded-full overflow-hidden mb-3">
+<div class="h-full bg-primary rounded-full transition-all duration-1000" style="width: 92%"></div>
+</div>
+<div class="flex justify-between items-center">
+<div class="flex gap-4">
+<div>
+<p class="text-[10px] uppercase font-bold text-slate-400 tracking-wider">Target</p>
+<p class="text-xs font-bold text-slate-700 dark:text-slate-300">Rp 750.000.000</p>
+</div>
+<div>
+<p class="text-[10px] uppercase font-bold text-slate-400 tracking-wider">Remaining</p>
+<p class="text-xs font-bold text-slate-700 dark:text-slate-300">Rp 60.000.000</p>
+</div>
+</div>
+<button class="bg-primary text-white text-xs font-bold px-4 py-2 rounded-full shadow-md shadow-primary/20 hover:scale-105 transition-all">Review Details</button>
+</div>
+</div>
+</div>
+<!-- Campaign Item 2 -->
+<div class="flex flex-col md:flex-row items-center gap-6 p-4 rounded-2xl hover:bg-slate-50 dark:hover:bg-slate-800/50 transition-all border border-transparent hover:border-slate-100 dark:hover:border-slate-800">
+<div class="w-full md:w-48 aspect-video rounded-xl bg-center bg-no-repeat bg-cover shadow-inner" data-alt="Orphanage dormitory renovation project photo" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuDKJqD-p12ehBgMMjwQNKvKxwWGg6BGU6C87Olpol7ly35Jbaw8U87R_hBBxw0FgxYu1zGHDyvk756ls-6UgrerGgesZK7t8hE6W_PHukSBii-mkIW6lUuZNTz5-m-qVae2PuDGCu5S2U9iAKPH19_Hft4QU8vbRAY4GGQ-iJS1pvsCdiUAXq4a8etqwJUz_t1_vIHNu5uHjjY2PnNLyrN7CP2NUvhKHKTBqkBKsOdZIAKR2i2bioIf88vWvHStYAfEiIm4J1-JLzrc')"></div>
+<div class="flex-1 w-full">
+<div class="flex justify-between items-start mb-2">
+<div>
+<h4 class="font-bold text-slate-900 dark:text-white">Renovasi Atap Panti Asuhan Nurul Iman</h4>
+<p class="text-xs text-slate-500 font-medium">Yayasan Nurul Iman • Sleman, Yogyakarta</p>
+</div>
+<div class="text-right">
+<span class="text-primary font-bold text-lg">85%</span>
+<p class="text-[10px] uppercase font-bold text-slate-400 tracking-wider">Collected</p>
+</div>
+</div>
+<div class="w-full h-3 bg-slate-100 dark:bg-slate-800 rounded-full overflow-hidden mb-3">
+<div class="h-full bg-primary rounded-full transition-all duration-1000" style="width: 85%"></div>
+</div>
+<div class="flex justify-between items-center">
+<div class="flex gap-4">
+<div>
+<p class="text-[10px] uppercase font-bold text-slate-400 tracking-wider">Target</p>
+<p class="text-xs font-bold text-slate-700 dark:text-slate-300">Rp 120.000.000</p>
+</div>
+<div>
+<p class="text-[10px] uppercase font-bold text-slate-400 tracking-wider">Remaining</p>
+<p class="text-xs font-bold text-slate-700 dark:text-slate-300">Rp 18.000.000</p>
+</div>
+</div>
+<button class="bg-primary text-white text-xs font-bold px-4 py-2 rounded-full shadow-md shadow-primary/20 hover:scale-105 transition-all">Review Details</button>
+</div>
+</div>
+</div>
+<!-- Campaign Item 3 -->
+<div class="flex flex-col md:flex-row items-center gap-6 p-4 rounded-2xl hover:bg-slate-50 dark:hover:bg-slate-800/50 transition-all border border-transparent hover:border-slate-100 dark:hover:border-slate-800">
+<div class="w-full md:w-48 aspect-video rounded-xl bg-center bg-no-repeat bg-cover shadow-inner" data-alt="Community library and madrasah architectural render" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuAeAJjaKjiwwFsu9Ph_MABdvQl2agKkJmrIEhvcUQ2MVY0P6mMALJwl6TLQAa0HCaWzaDlupFkrFGtThfigVyWNWPPnGHAHezb1rZnUvx5enhkm7Dap_XMakXDHektT9nl9fUbWqey9cpD73hVe_gIqaYO2Nvd82jrwGhE_EREA2mxjMdcW99aBDUQNMDX2hW7CNomL-R3_5OIEryQCoa_xvp_g2hmeMsCHbpCr6g1qFDxOxHbmFIGl8hfSHDN1A1r1bHLrsiNCVFm6')"></div>
+<div class="flex-1 w-full">
+<div class="flex justify-between items-start mb-2">
+<div>
+<h4 class="font-bold text-slate-900 dark:text-white">Pengadaan Al-Quran &amp; Sajadah Madrasah</h4>
+<p class="text-xs text-slate-500 font-medium">Madrasah Al-Hikmah • Tangerang, Banten</p>
+</div>
+<div class="text-right">
+<span class="text-primary font-bold text-lg">81%</span>
+<p class="text-[10px] uppercase font-bold text-slate-400 tracking-wider">Collected</p>
+</div>
+</div>
+<div class="w-full h-3 bg-slate-100 dark:bg-slate-800 rounded-full overflow-hidden mb-3">
+<div class="h-full bg-primary rounded-full transition-all duration-1000" style="width: 81%"></div>
+</div>
+<div class="flex justify-between items-center">
+<div class="flex gap-4">
+<div>
+<p class="text-[10px] uppercase font-bold text-slate-400 tracking-wider">Target</p>
+<p class="text-xs font-bold text-slate-700 dark:text-slate-300">Rp 45.000.000</p>
+</div>
+<div>
+<p class="text-[10px] uppercase font-bold text-slate-400 tracking-wider">Remaining</p>
+<p class="text-xs font-bold text-slate-700 dark:text-slate-300">Rp 8.550.000</p>
+</div>
+</div>
+<button class="bg-primary text-white text-xs font-bold px-4 py-2 rounded-full shadow-md shadow-primary/20 hover:scale-105 transition-all">Review Details</button>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Footer/Bottom Actions -->
+<div class="mt-8 flex justify-between items-center">
+<p class="text-xs text-slate-400 font-medium">© 2024 Mosque Donation Platform. All rights reserved.</p>
+<div class="flex gap-4">
+<a class="text-xs text-slate-400 hover:text-primary transition-colors font-bold uppercase tracking-widest" href="#">Privacy Policy</a>
+<a class="text-xs text-slate-400 hover:text-primary transition-colors font-bold uppercase tracking-widest" href="#">Terms of Service</a>
+</div>
+</div>
+</div>
+</main>
+</div>
+</body></html>

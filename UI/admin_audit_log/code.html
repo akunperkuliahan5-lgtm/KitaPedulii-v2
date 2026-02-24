@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Audit Log - Donation Platform Admin</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#13ec5b",
+                        "background-light": "#f6f8f6",
+                        "background-dark": "#102216",
+                    },
+                    fontFamily: {
+                        "display": ["Inter"]
+                    },
+                    borderRadius: {"DEFAULT": "1rem", "lg": "2rem", "xl": "3rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+<style>
+        body { font-family: 'Inter', sans-serif; }
+        .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+        .active-nav { background-color: #13ec5b; color: #0d1b12; }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark text-[#0d1b12]">
+<div class="flex min-h-screen">
+<!-- Sidebar -->
+<aside class="w-72 bg-white dark:bg-[#152a1c] border-r border-[#e7f3eb] dark:border-[#1d3a26] flex flex-col fixed h-full">
+<div class="p-6 flex items-center gap-3">
+<div class="size-10 bg-primary rounded-full flex items-center justify-center">
+<span class="material-symbols-outlined text-white">volunteer_activism</span>
+</div>
+<div>
+<h1 class="text-[#0d1b12] dark:text-white text-base font-bold leading-none">Donation Admin</h1>
+<p class="text-[#4c9a66] text-xs font-medium mt-1">Platform Control</p>
+</div>
+</div>
+<nav class="flex-1 px-4 space-y-1">
+<a class="flex items-center gap-3 px-4 py-3 text-[#4c9a66] hover:bg-[#e7f3eb] dark:hover:bg-[#1d3a26] rounded-xl transition-colors" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="text-sm font-semibold">Dashboard</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-[#4c9a66] hover:bg-[#e7f3eb] dark:hover:bg-[#1d3a26] rounded-xl transition-colors" href="#">
+<span class="material-symbols-outlined">home_work</span>
+<span class="text-sm font-semibold">Verifikasi Masjid/Panti</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-[#4c9a66] hover:bg-[#e7f3eb] dark:hover:bg-[#1d3a26] rounded-xl transition-colors" href="#">
+<span class="material-symbols-outlined">campaign</span>
+<span class="text-sm font-semibold">Campaign</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-[#4c9a66] hover:bg-[#e7f3eb] dark:hover:bg-[#1d3a26] rounded-xl transition-colors" href="#">
+<span class="material-symbols-outlined">payments</span>
+<span class="text-sm font-semibold">Transaksi</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-[#4c9a66] hover:bg-[#e7f3eb] dark:hover:bg-[#1d3a26] rounded-xl transition-colors" href="#">
+<span class="material-symbols-outlined">group</span>
+<span class="text-sm font-semibold">User Management</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 bg-primary text-[#0d1b12] rounded-xl transition-colors shadow-sm" href="#">
+<span class="material-symbols-outlined">shield_person</span>
+<span class="text-sm font-bold">Audit Log</span>
+</a>
+</nav>
+<div class="p-4 mt-auto">
+<button class="w-full flex items-center justify-center gap-2 bg-[#e7f3eb] dark:bg-[#1d3a26] text-[#0d1b12] dark:text-white rounded-full py-3 font-bold text-sm">
+<span class="material-symbols-outlined text-sm">download</span>
+                    Export CSV
+                </button>
+</div>
+</aside>
+<!-- Main Content -->
+<main class="flex-1 ml-72">
+<!-- Header -->
+<header class="h-20 bg-white dark:bg-[#152a1c] border-b border-[#e7f3eb] dark:border-[#1d3a26] flex items-center justify-between px-8 sticky top-0 z-10">
+<div class="flex items-center gap-4">
+<div class="relative group">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-[#4c9a66]">search</span>
+<input class="w-80 pl-10 pr-4 py-2 bg-background-light dark:bg-[#1d3a26] border-none rounded-full text-sm focus:ring-2 focus:ring-primary placeholder-[#4c9a66]" placeholder="Search logs, admins, actions..." type="text"/>
+</div>
+</div>
+<div class="flex items-center gap-6">
+<div class="flex items-center gap-3 px-2">
+<button class="relative text-[#4c9a66] hover:text-primary">
+<span class="material-symbols-outlined">notifications</span>
+<span class="absolute top-0 right-0 w-2 h-2 bg-red-500 rounded-full border-2 border-white"></span>
+</button>
+<button class="text-[#4c9a66] hover:text-primary">
+<span class="material-symbols-outlined">settings</span>
+</button>
+</div>
+<div class="h-10 w-[1px] bg-[#e7f3eb] dark:bg-[#1d3a26]"></div>
+<div class="flex items-center gap-3">
+<div class="text-right">
+<p class="text-sm font-bold leading-none">Ahmad Sulaiman</p>
+<p class="text-xs text-[#4c9a66] font-medium mt-1">Super Admin</p>
+</div>
+<img alt="Admin Profile" class="size-10 rounded-full border-2 border-primary" data-alt="Admin avatar profile photo" src="https://lh3.googleusercontent.com/aida-public/AB6AXuANvUr43kTq5tT0U8gev_TGS9vS67GWB15IT9ZOof6voFknQYP2N7fyiRducGNaIFXKpOZOTYIufac0doIzVv5yblZvnbZQkSZDghnJxS7nqwtxq6hy9fg3YZo9hAsY9KpK-DTBeJ4AA8DLynAxlGPL3u4doKU6QbTAxDQ2Jyt_kxAkBEUlHEyJtpriBBX5ROhtubiTBgyEhjcT7geH6BOdSbVUm85qjbHt8-BkTqlwRtEZlIJRqWxjJhCO8EvHWpsEqsr1WGahRvST"/>
+</div>
+</div>
+</header>
+<!-- Page Content -->
+<div class="p-8">
+<!-- Breadcrumbs & Title -->
+<div class="mb-8 flex justify-between items-end">
+<div>
+<div class="flex items-center gap-2 text-sm text-[#4c9a66] mb-2">
+<span>Admin</span>
+<span class="material-symbols-outlined text-xs">chevron_right</span>
+<span class="text-[#0d1b12] font-semibold">Audit Log</span>
+</div>
+<h2 class="text-4xl font-black tracking-tight">System Audit Log</h2>
+<p class="text-[#4c9a66] mt-2 max-w-lg">Monitor administrative activities, system configuration changes, and verification processes across the platform.</p>
+</div>
+<div class="flex gap-3">
+<button class="flex items-center gap-2 px-5 py-2.5 bg-white dark:bg-[#152a1c] border border-[#e7f3eb] dark:border-[#1d3a26] rounded-full text-sm font-bold shadow-sm hover:bg-background-light transition-all">
+<span class="material-symbols-outlined">filter_list</span>
+                            Advanced Filter
+                        </button>
+<button class="flex items-center gap-2 px-6 py-2.5 bg-primary text-[#0d1b12] rounded-full text-sm font-bold shadow-lg shadow-primary/20 hover:scale-[1.02] transition-all">
+<span class="material-symbols-outlined text-base">print</span>
+                            Generate Report
+                        </button>
+</div>
+</div>
+<!-- Filters -->
+<div class="flex flex-wrap gap-3 mb-6">
+<button class="flex items-center gap-2 px-4 py-2 bg-white dark:bg-[#152a1c] rounded-full text-sm font-semibold border border-[#e7f3eb] dark:border-[#1d3a26] hover:border-primary transition-colors">
+                        All Modules <span class="material-symbols-outlined text-base">expand_more</span>
+</button>
+<button class="flex items-center gap-2 px-4 py-2 bg-white dark:bg-[#152a1c] rounded-full text-sm font-semibold border border-[#e7f3eb] dark:border-[#1d3a26] hover:border-primary transition-colors">
+                        Last 24 Hours <span class="material-symbols-outlined text-base">expand_more</span>
+</button>
+<button class="flex items-center gap-2 px-4 py-2 bg-white dark:bg-[#152a1c] rounded-full text-sm font-semibold border border-[#e7f3eb] dark:border-[#1d3a26] hover:border-primary transition-colors">
+                        All Status <span class="material-symbols-outlined text-base">expand_more</span>
+</button>
+<div class="flex-1"></div>
+<p class="text-sm text-[#4c9a66] font-medium self-center">Showing 1,248 entries</p>
+</div>
+<!-- Table Card -->
+<div class="bg-white dark:bg-[#152a1c] rounded-xl border border-[#e7f3eb] dark:border-[#1d3a26] overflow-hidden shadow-sm">
+<table class="w-full text-left">
+<thead class="bg-background-light dark:bg-[#1d3a26] border-b border-[#e7f3eb] dark:border-[#1d3a26]">
+<tr>
+<th class="px-6 py-4 text-xs font-bold uppercase tracking-wider text-[#4c9a66]">Admin Name</th>
+<th class="px-6 py-4 text-xs font-bold uppercase tracking-wider text-[#4c9a66]">Action Detail</th>
+<th class="px-6 py-4 text-xs font-bold uppercase tracking-wider text-[#4c9a66]">Module</th>
+<th class="px-6 py-4 text-xs font-bold uppercase tracking-wider text-[#4c9a66]">Timestamp</th>
+<th class="px-6 py-4 text-xs font-bold uppercase tracking-wider text-[#4c9a66]">Status</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-[#e7f3eb] dark:divide-[#1d3a26]">
+<tr class="hover:bg-background-light/50 dark:hover:bg-[#1a3423] transition-colors">
+<td class="px-6 py-4">
+<div class="flex items-center gap-3">
+<div class="size-8 rounded-full bg-primary/20 flex items-center justify-center font-bold text-xs text-[#0d1b12]">BK</div>
+<div class="font-bold text-sm">Budi Kurniawan</div>
+</div>
+</td>
+<td class="px-6 py-4 text-sm text-[#0d1b12] dark:text-white">
+                                    Approved Masjid Al-Ikhlas Verification Request
+                                </td>
+<td class="px-6 py-4">
+<span class="px-3 py-1 bg-[#e7f3eb] dark:bg-[#1d3a26] text-[#4c9a66] rounded-full text-xs font-bold">Verification</span>
+</td>
+<td class="px-6 py-4 text-sm text-[#4c9a66] font-medium">
+                                    Oct 24, 2023 - 14:20
+                                </td>
+<td class="px-6 py-4">
+<div class="flex items-center gap-1.5 text-primary">
+<span class="material-symbols-outlined text-sm">check_circle</span>
+<span class="text-xs font-bold uppercase">Success</span>
+</div>
+</td>
+</tr>
+<tr class="hover:bg-background-light/50 dark:hover:bg-[#1a3423] transition-colors">
+<td class="px-6 py-4">
+<div class="flex items-center gap-3">
+<img alt="Admin" class="size-8 rounded-full" data-alt="Admin user avatar" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCYhFNesCFDV_mV_ewU4VMtX75ndQJllBrlYW5PhktxHdZuPniPXG7BOqb0IKq1_iifCCnbHuVhZGdNvEvBfoauhM1JUK44as5OEtIgD3oFWgu8Bwg6jFiLPCPiNq0WcAn8CN8ZKoftfTU7SIwykzX9ao49pd1mYflCizmor1mOHeWrjvlAGRxC8bx3YLMe6_IMvOonkO6zk0x6dVWaybOuvQC_JNPkU-E4rGj0UF_Fl8AoVh5Oo7XdD5CxP6AgvuvP27m348Xq_AyW"/>
+<div class="font-bold text-sm">Siti Rahma</div>
+</div>
+</td>
+<td class="px-6 py-4 text-sm text-[#0d1b12] dark:text-white">
+                                    Suspended Campaign "Bantuan Gempa Cianjur"
+                                </td>
+<td class="px-6 py-4">
+<span class="px-3 py-1 bg-[#e7f3eb] dark:bg-[#1d3a26] text-[#4c9a66] rounded-full text-xs font-bold">Campaigns</span>
+</td>
+<td class="px-6 py-4 text-sm text-[#4c9a66] font-medium">
+                                    Oct 24, 2023 - 13:45
+                                </td>
+<td class="px-6 py-4">
+<div class="flex items-center gap-1.5 text-primary">
+<span class="material-symbols-outlined text-sm">check_circle</span>
+<span class="text-xs font-bold uppercase">Success</span>
+</div>
+</td>
+</tr>
+<tr class="hover:bg-background-light/50 dark:hover:bg-[#1a3423] transition-colors">
+<td class="px-6 py-4">
+<div class="flex items-center gap-3">
+<div class="size-8 rounded-full bg-primary flex items-center justify-center font-bold text-xs text-[#0d1b12]">AS</div>
+<div class="font-bold text-sm">Ahmad Sulaiman</div>
+</div>
+</td>
+<td class="px-6 py-4 text-sm text-[#0d1b12] dark:text-white">
+                                    Updated System Config: Transaction Fee (0.5% -&gt; 0.7%)
+                                </td>
+<td class="px-6 py-4">
+<span class="px-3 py-1 bg-[#e7f3eb] dark:bg-[#1d3a26] text-[#4c9a66] rounded-full text-xs font-bold">System</span>
+</td>
+<td class="px-6 py-4 text-sm text-[#4c9a66] font-medium">
+                                    Oct 24, 2023 - 12:10
+                                </td>
+<td class="px-6 py-4">
+<div class="flex items-center gap-1.5 text-orange-500">
+<span class="material-symbols-outlined text-sm">warning</span>
+<span class="text-xs font-bold uppercase">Modified</span>
+</div>
+</td>
+</tr>
+<tr class="hover:bg-background-light/50 dark:hover:bg-[#1a3423] transition-colors">
+<td class="px-6 py-4">
+<div class="flex items-center gap-3">
+<img alt="Admin" class="size-8 rounded-full" data-alt="Staff member profile image" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAUMBWV869qdPoWrDEXIHOiW5f_XnZu0156Z1Iccj3nee_o7E131KsbYcvglc1Hzpd5G4BL_HieMMNwM7TzX_q1h-SELQ-qeAkUy67AYBnm2g7qA-uE5Jq97-glFrl6BBgmYYiJQvaj6xYBm8xRhaL9WktrL6UD8x-amEN97MDVg4EWfxP0wR9FRWCln3DbdrFPBiTj8j6hfS4yHliOmRMd7dZ84X9qziJCv6eGWxo2ib9hD4wUilSg_aQW7A3-MR03cm2wyZL7LZKI"/>
+<div class="font-bold text-sm">Dina Laila</div>
+</div>
+</td>
+<td class="px-6 py-4 text-sm text-[#0d1b12] dark:text-white">
+                                    Failed to Manual Override Payment #TRX-99812
+                                </td>
+<td class="px-6 py-4">
+<span class="px-3 py-1 bg-[#e7f3eb] dark:bg-[#1d3a26] text-[#4c9a66] rounded-full text-xs font-bold">Finance</span>
+</td>
+<td class="px-6 py-4 text-sm text-[#4c9a66] font-medium">
+                                    Oct 24, 2023 - 11:32
+                                </td>
+<td class="px-6 py-4">
+<div class="flex items-center gap-1.5 text-red-500">
+<span class="material-symbols-outlined text-sm">cancel</span>
+<span class="text-xs font-bold uppercase">Failure</span>
+</div>
+</td>
+</tr>
+<tr class="hover:bg-background-light/50 dark:hover:bg-[#1a3423] transition-colors">
+<td class="px-6 py-4">
+<div class="flex items-center gap-3">
+<div class="size-8 rounded-full bg-[#e7f3eb] flex items-center justify-center font-bold text-xs text-[#0d1b12]">RK</div>
+<div class="font-bold text-sm">Rian Kusuma</div>
+</div>
+</td>
+<td class="px-6 py-4 text-sm text-[#0d1b12] dark:text-white">
+                                    Deleted Inactive User Account (ID: 5542)
+                                </td>
+<td class="px-6 py-4">
+<span class="px-3 py-1 bg-[#e7f3eb] dark:bg-[#1d3a26] text-[#4c9a66] rounded-full text-xs font-bold">User</span>
+</td>
+<td class="px-6 py-4 text-sm text-[#4c9a66] font-medium">
+                                    Oct 24, 2023 - 09:15
+                                </td>
+<td class="px-6 py-4">
+<div class="flex items-center gap-1.5 text-primary">
+<span class="material-symbols-outlined text-sm">check_circle</span>
+<span class="text-xs font-bold uppercase">Success</span>
+</div>
+</td>
+</tr>
+<tr class="hover:bg-background-light/50 dark:hover:bg-[#1a3423] transition-colors">
+<td class="px-6 py-4">
+<div class="flex items-center gap-3">
+<div class="size-8 rounded-full bg-primary/20 flex items-center justify-center font-bold text-xs text-[#0d1b12]">BK</div>
+<div class="font-bold text-sm">Budi Kurniawan</div>
+</div>
+</td>
+<td class="px-6 py-4 text-sm text-[#0d1b12] dark:text-white">
+                                    Rejected Panti Asuhan "Kasih Ibu" Documents
+                                </td>
+<td class="px-6 py-4">
+<span class="px-3 py-1 bg-[#e7f3eb] dark:bg-[#1d3a26] text-[#4c9a66] rounded-full text-xs font-bold">Verification</span>
+</td>
+<td class="px-6 py-4 text-sm text-[#4c9a66] font-medium">
+                                    Oct 24, 2023 - 08:42
+                                </td>
+<td class="px-6 py-4">
+<div class="flex items-center gap-1.5 text-primary">
+<span class="material-symbols-outlined text-sm">check_circle</span>
+<span class="text-xs font-bold uppercase">Success</span>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+<!-- Pagination -->
+<div class="px-6 py-4 bg-background-light dark:bg-[#1d3a26] flex items-center justify-between border-t border-[#e7f3eb] dark:border-[#1d3a26]">
+<p class="text-sm text-[#4c9a66] font-medium">Page 1 of 62</p>
+<div class="flex gap-2">
+<button class="size-10 rounded-full border border-[#e7f3eb] dark:border-[#1d3a26] flex items-center justify-center text-[#4c9a66] hover:bg-white transition-colors disabled:opacity-50" disabled="">
+<span class="material-symbols-outlined">chevron_left</span>
+</button>
+<button class="size-10 rounded-full bg-primary text-[#0d1b12] flex items-center justify-center font-bold text-sm shadow-sm">1</button>
+<button class="size-10 rounded-full border border-[#e7f3eb] dark:border-[#1d3a26] flex items-center justify-center text-[#4c9a66] hover:bg-white transition-colors font-bold text-sm">2</button>
+<button class="size-10 rounded-full border border-[#e7f3eb] dark:border-[#1d3a26] flex items-center justify-center text-[#4c9a66] hover:bg-white transition-colors font-bold text-sm">3</button>
+<button class="size-10 rounded-full border border-[#e7f3eb] dark:border-[#1d3a26] flex items-center justify-center text-[#4c9a66] hover:bg-white transition-colors">
+<span class="material-symbols-outlined">chevron_right</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Action Footer -->
+<div class="mt-8 p-6 bg-primary/10 rounded-xl border border-primary/20 flex items-center justify-between">
+<div>
+<h4 class="font-bold text-[#0d1b12]">Need a deeper audit report?</h4>
+<p class="text-sm text-[#4c9a66]">You can request a custom compliance report for the current fiscal year.</p>
+</div>
+<button class="px-6 py-3 bg-[#0d1b12] text-white rounded-full font-bold text-sm shadow-lg hover:bg-black transition-all">
+                        Request Compliance Export
+                    </button>
+</div>
+</div>
+</main>
+</div>
+</body></html>

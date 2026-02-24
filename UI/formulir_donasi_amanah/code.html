@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+
+<html lang="id"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Formulir Donasi Amanah</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/icon?family=Material+Icons+Round" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script>
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#13ec5b",
+                        "primary-dark": "#0eb545",
+                        "background-light": "#f6f8f6",
+                        "background-dark": "#102216",
+                        "surface-light": "#ffffff",
+                        "surface-dark": "#1a3322",
+                    },
+                    fontFamily: {
+                        "display": ["Inter", "sans-serif"]
+                    },
+                    borderRadius: {"DEFAULT": "1rem", "lg": "2rem", "xl": "3rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+<style>
+        /* Custom scrollbar hide for horizontal scroll */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark font-display text-gray-800 dark:text-gray-100 antialiased min-h-screen pb-32">
+<!-- Header -->
+<header class="sticky top-0 z-50 bg-background-light/80 dark:bg-background-dark/80 backdrop-blur-md border-b border-gray-200 dark:border-gray-800">
+<div class="px-4 h-16 flex items-center justify-between max-w-md mx-auto">
+<button class="p-2 rounded-full hover:bg-gray-200 dark:hover:bg-gray-800 transition-colors">
+<span class="material-icons-round text-2xl">arrow_back</span>
+</button>
+<h1 class="text-lg font-semibold tracking-tight">Formulir Donasi Amanah</h1>
+<div class="w-10"></div> <!-- Spacer for centering -->
+</div>
+</header>
+<main class="max-w-md mx-auto p-4 space-y-6">
+<!-- Section: Nominal Input -->
+<section class="bg-surface-light dark:bg-surface-dark rounded-lg p-6 shadow-sm border border-gray-100 dark:border-gray-800">
+<h2 class="text-sm font-medium text-gray-500 dark:text-gray-400 mb-4 uppercase tracking-wider">Mau donasi berapa?</h2>
+<!-- Manual Input -->
+<div class="relative mb-6">
+<span class="absolute left-4 top-1/2 -translate-y-1/2 text-gray-400 font-semibold text-xl">Rp</span>
+<input class="w-full pl-12 pr-4 py-4 bg-gray-50 dark:bg-black/20 border-2 border-primary rounded-xl text-3xl font-bold text-gray-900 dark:text-white focus:ring-0 focus:border-primary placeholder-gray-300 transition-all outline-none text-right" placeholder="0" type="text" value="50.000"/>
+</div>
+<!-- Quick Chips -->
+<div class="flex gap-3 overflow-x-auto no-scrollbar pb-2">
+<button class="flex-shrink-0 px-6 py-3 rounded-full bg-gray-100 dark:bg-gray-800 text-gray-600 dark:text-gray-300 font-medium hover:bg-primary/20 hover:text-primary-dark hover:border-primary border border-transparent transition-all">
+                    10rb
+                </button>
+<button class="flex-shrink-0 px-6 py-3 rounded-full bg-gray-100 dark:bg-gray-800 text-gray-600 dark:text-gray-300 font-medium hover:bg-primary/20 hover:text-primary-dark hover:border-primary border border-transparent transition-all">
+                    20rb
+                </button>
+<button class="flex-shrink-0 px-6 py-3 rounded-full bg-primary/20 border border-primary text-primary-dark dark:text-primary font-bold shadow-sm transition-all">
+                    50rb
+                </button>
+<button class="flex-shrink-0 px-6 py-3 rounded-full bg-gray-100 dark:bg-gray-800 text-gray-600 dark:text-gray-300 font-medium hover:bg-primary/20 hover:text-primary-dark hover:border-primary border border-transparent transition-all">
+                    100rb
+                </button>
+</div>
+<p class="text-xs text-gray-400 mt-3 flex items-center gap-1">
+<span class="material-icons-round text-sm">verified</span>
+                Minimum donasi Rp 10.000
+            </p>
+</section>
+<!-- Section: Payment Method -->
+<section class="space-y-4">
+<h2 class="text-sm font-medium text-gray-500 dark:text-gray-400 uppercase tracking-wider px-2">Metode Pembayaran</h2>
+<!-- Payment Options Container -->
+<div class="bg-surface-light dark:bg-surface-dark rounded-lg overflow-hidden shadow-sm border border-gray-100 dark:border-gray-800">
+<!-- Option: QRIS -->
+<label class="relative flex items-center p-5 cursor-pointer border-b border-gray-100 dark:border-gray-800 hover:bg-gray-50 dark:hover:bg-gray-800/50 transition-colors group">
+<input checked="" class="peer sr-only" name="payment" type="radio"/>
+<div class="w-12 h-12 rounded-lg bg-gray-100 dark:bg-white flex items-center justify-center mr-4 shrink-0">
+<!-- Placeholder for QRIS Icon -->
+<span class="material-icons-round text-gray-800 text-2xl">qr_code_scanner</span>
+</div>
+<div class="flex-1">
+<div class="flex justify-between items-center mb-1">
+<span class="font-semibold text-gray-900 dark:text-white text-base group-hover:text-primary-dark dark:group-hover:text-primary transition-colors">QRIS</span>
+<span class="bg-primary/20 text-primary-dark dark:text-primary text-[10px] font-bold px-2 py-0.5 rounded-full uppercase">Instant</span>
+</div>
+<p class="text-sm text-gray-500 dark:text-gray-400 line-clamp-1">Gopay, OVO, ShopeePay, LinkAja</p>
+</div>
+<div class="w-6 h-6 rounded-full border-2 border-gray-300 dark:border-gray-600 ml-4 peer-checked:border-primary peer-checked:bg-primary flex items-center justify-center transition-all">
+<div class="w-2.5 h-2.5 bg-white rounded-full opacity-0 peer-checked:opacity-100 transition-opacity"></div>
+</div>
+<div class="absolute inset-0 border-2 border-primary rounded-none opacity-0 peer-checked:opacity-10 pointer-events-none transition-opacity"></div>
+</label>
+<!-- Option: Virtual Account -->
+<label class="relative flex items-center p-5 cursor-pointer hover:bg-gray-50 dark:hover:bg-gray-800/50 transition-colors group">
+<input class="peer sr-only" name="payment" type="radio"/>
+<div class="w-12 h-12 rounded-lg bg-gray-100 dark:bg-white flex items-center justify-center mr-4 shrink-0">
+<span class="material-icons-round text-gray-800 text-2xl">account_balance</span>
+</div>
+<div class="flex-1">
+<div class="flex justify-between items-center mb-1">
+<span class="font-semibold text-gray-900 dark:text-white text-base group-hover:text-primary-dark dark:group-hover:text-primary transition-colors">Transfer Bank (VA)</span>
+</div>
+<p class="text-sm text-gray-500 dark:text-gray-400 line-clamp-1">BSI, Mandiri, BCA, BRI</p>
+</div>
+<div class="w-6 h-6 rounded-full border-2 border-gray-300 dark:border-gray-600 ml-4 peer-checked:border-primary peer-checked:bg-primary flex items-center justify-center transition-all">
+<div class="w-2.5 h-2.5 bg-white rounded-full opacity-0 peer-checked:opacity-100 transition-opacity"></div>
+</div>
+<div class="absolute inset-0 border-2 border-primary rounded-none opacity-0 peer-checked:opacity-10 pointer-events-none transition-opacity"></div>
+</label>
+</div>
+</section>
+<!-- Section: Donor Data -->
+<section class="space-y-4">
+<h2 class="text-sm font-medium text-gray-500 dark:text-gray-400 uppercase tracking-wider px-2">Data Donatur</h2>
+<div class="bg-surface-light dark:bg-surface-dark rounded-lg p-6 shadow-sm border border-gray-100 dark:border-gray-800 space-y-5">
+<!-- Input Name -->
+<div class="space-y-1">
+<label class="text-sm font-medium text-gray-700 dark:text-gray-300" for="name">Nama Lengkap</label>
+<div class="relative">
+<span class="absolute left-4 top-1/2 -translate-y-1/2 text-gray-400">
+<span class="material-icons-round text-lg">person</span>
+</span>
+<input class="w-full pl-11 pr-4 py-3 bg-gray-50 dark:bg-black/20 border border-gray-200 dark:border-gray-700 rounded-full focus:ring-2 focus:ring-primary/50 focus:border-primary outline-none transition-all placeholder-gray-400" id="name" placeholder="Contoh: Abdullah" type="text"/>
+</div>
+</div>
+<!-- Input Contact -->
+<div class="space-y-1">
+<label class="text-sm font-medium text-gray-700 dark:text-gray-300" for="contact">Nomor WA atau Email</label>
+<div class="relative">
+<span class="absolute left-4 top-1/2 -translate-y-1/2 text-gray-400">
+<span class="material-icons-round text-lg">alternate_email</span>
+</span>
+<input class="w-full pl-11 pr-4 py-3 bg-gray-50 dark:bg-black/20 border border-gray-200 dark:border-gray-700 rounded-full focus:ring-2 focus:ring-primary/50 focus:border-primary outline-none transition-all placeholder-gray-400" id="contact" placeholder="0812xxx atau email@anda.com" type="text"/>
+</div>
+</div>
+<!-- Anonymous Toggle -->
+<div class="flex items-center justify-between py-2">
+<div class="flex flex-col">
+<span class="text-sm font-medium text-gray-900 dark:text-white">Sembunyikan Nama</span>
+<span class="text-xs text-gray-500 dark:text-gray-400">Tampil sebagai Hamba Allah</span>
+</div>
+<label class="relative inline-flex items-center cursor-pointer">
+<input class="sr-only peer" type="checkbox" value=""/>
+<div class="w-11 h-6 bg-gray-200 peer-focus:outline-none rounded-full peer dark:bg-gray-700 peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all dark:border-gray-600 peer-checked:bg-primary"></div>
+</label>
+</div>
+<!-- Doa & Dukungan -->
+<div class="space-y-1 pt-2">
+<label class="text-sm font-medium text-gray-700 dark:text-gray-300" for="doa">Doa &amp; Dukungan <span class="text-gray-400 font-normal">(Opsional)</span></label>
+<textarea class="w-full p-4 bg-gray-50 dark:bg-black/20 border border-gray-200 dark:border-gray-700 rounded-2xl focus:ring-2 focus:ring-primary/50 focus:border-primary outline-none transition-all placeholder-gray-400 resize-none text-sm" id="doa" placeholder="Tuliskan doa terbaikmu disini..." rows="3"></textarea>
+</div>
+</div>
+</section>
+</main>
+<!-- Sticky Footer -->
+<div class="fixed bottom-0 left-0 right-0 p-4 bg-white/80 dark:bg-background-dark/90 backdrop-blur-lg border-t border-gray-200 dark:border-gray-800 z-40 shadow-[0_-4px_6px_-1px_rgba(0,0,0,0.05)]">
+<div class="max-w-md mx-auto w-full flex flex-col gap-3">
+<div class="flex justify-between items-center px-1">
+<span class="text-sm text-gray-500 dark:text-gray-400">Total Donasi</span>
+<span class="text-lg font-bold text-gray-900 dark:text-white">Rp 50.000</span>
+</div>
+<button class="w-full bg-primary hover:bg-[#0fd651] active:scale-[0.98] text-gray-900 font-bold py-4 rounded-full shadow-lg shadow-primary/30 transition-all flex items-center justify-center gap-2 group">
+                LANJUT PEMBAYARAN
+                <span class="material-icons-round text-lg group-hover:translate-x-1 transition-transform">arrow_forward</span>
+</button>
+<div class="flex justify-center items-center gap-1.5 text-[10px] text-gray-400">
+<span class="material-icons-round text-xs">lock</span>
+<span>Pembayaran aman &amp; terenkripsi</span>
+</div>
+</div>
+</div>
+</body></html>

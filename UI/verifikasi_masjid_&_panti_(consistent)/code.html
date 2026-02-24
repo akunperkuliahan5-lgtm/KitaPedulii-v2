@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Admin Verification - Mosque &amp; Orphanage</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#13ec5b",
+                        "background-light": "#f6f8f6",
+                        "background-dark": "#102216",
+                    },
+                    fontFamily: {
+                        "display": ["Inter", "sans-serif"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "1rem",
+                        "lg": "2rem",
+                        "xl": "3rem",
+                        "full": "9999px"
+                    },
+                },
+            },
+        }
+    </script>
+<style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            vertical-align: middle;
+        }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark font-display text-slate-900 dark:text-slate-100 min-h-screen">
+<div class="flex h-screen overflow-hidden">
+<!-- Sidebar Navigation -->
+<aside class="w-72 bg-white dark:bg-background-dark border-r border-primary/10 flex flex-col shrink-0">
+<div class="p-6 flex items-center gap-3"><div class="bg-primary p-2 rounded-xl">
+<span class="material-symbols-outlined text-white text-3xl">mosque</span>
+</div>
+<div>
+<h1 class="text-lg font-bold leading-none">MosquePay</h1>
+<p class="text-xs text-slate-500 font-medium mt-1">Admin Central</p>
+</div></div>
+<nav class="flex-1 px-4 space-y-2 mt-4"><a class="flex items-center gap-3 px-4 py-3 text-slate-600 dark:text-slate-400 hover:bg-primary/10 hover:text-primary transition-all rounded-full group" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="font-medium text-sm">Dashboard</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 bg-primary text-white transition-all rounded-full" href="#">
+<span class="material-symbols-outlined">verified_user</span>
+<span class="font-medium text-sm">Verifikasi Masjid</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-slate-600 dark:text-slate-400 hover:bg-primary/10 hover:text-primary transition-all rounded-full" href="#">
+<span class="material-symbols-outlined">campaign</span>
+<span class="font-medium text-sm">Campaign</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-slate-600 dark:text-slate-400 hover:bg-primary/10 hover:text-primary transition-all rounded-full" href="#">
+<span class="material-symbols-outlined">receipt_long</span>
+<span class="font-medium text-sm">Transaksi</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-slate-600 dark:text-slate-400 hover:bg-primary/10 hover:text-primary transition-all rounded-full" href="#">
+<span class="material-symbols-outlined">group</span>
+<span class="font-medium text-sm">User</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-slate-600 dark:text-slate-400 hover:bg-primary/10 hover:text-primary transition-all rounded-full" href="#">
+<span class="material-symbols-outlined">history</span>
+<span class="font-medium text-sm">Audit Log</span>
+</a></nav>
+<div class="px-4 mb-6">
+<div class="bg-primary/5 p-4 rounded-xl">
+<p class="text-[10px] font-bold text-primary uppercase tracking-widest mb-2">System Status</p>
+<div class="flex items-center gap-2">
+<div class="h-2 w-2 bg-primary rounded-full animate-pulse"></div>
+<p class="text-xs text-slate-600 dark:text-slate-400">All systems operational</p>
+</div>
+</div>
+</div><div class="p-6 border-t border-slate-100 dark:border-slate-800">
+<div class="flex items-center gap-3 p-3 rounded-xl"><div class="h-10 w-10 rounded-full bg-slate-200 flex items-center justify-center text-slate-600 font-bold overflow-hidden">
+<span class="text-sm">JD</span>
+</div>
+<div class="flex-1 overflow-hidden">
+<p class="text-sm font-bold truncate">John Doe</p>
+<p class="text-xs text-slate-500 truncate">Super Admin</p>
+</div>
+<span class="material-symbols-outlined text-slate-400 cursor-pointer hover:text-red-500 transition-colors">logout</span></div>
+</div>
+</aside>
+<!-- Main Content Area -->
+<main class="flex-1 flex flex-col overflow-hidden">
+<!-- Top Header -->
+<header class="h-20 bg-white dark:bg-background-dark border-b border-primary/10 flex items-center justify-between px-8 shrink-0">
+<div class="flex flex-col">
+<div class="flex items-center gap-2 text-xs font-medium text-slate-400 uppercase tracking-widest">
+<span>Home</span>
+<span class="material-symbols-outlined text-[14px]">chevron_right</span>
+<span class="text-primary">Verification</span>
+</div>
+<h2 class="text-2xl font-black text-slate-800 dark:text-white">Registration Requests</h2>
+</div>
+<div class="flex items-center gap-6">
+<div class="relative flex items-center">
+<span class="material-symbols-outlined absolute left-4 text-slate-400">search</span>
+<input class="pl-12 pr-6 py-2.5 bg-background-light dark:bg-slate-800 border-none rounded-full w-72 focus:ring-2 focus:ring-primary/50 text-sm" placeholder="Search by name or location..." type="text"/>
+</div>
+<div class="relative">
+<span class="material-symbols-outlined text-slate-400 p-2 hover:bg-primary/10 rounded-full cursor-pointer transition-colors">notifications</span>
+<span class="absolute top-1 right-1 h-2.5 w-2.5 bg-red-500 border-2 border-white dark:border-background-dark rounded-full"></span>
+</div>
+</div>
+</header>
+<!-- Content Body -->
+<div class="flex-1 overflow-y-auto p-8 space-y-6">
+<!-- Quick Stats -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+<div class="bg-white dark:bg-background-dark p-6 rounded-xl border border-primary/10 shadow-sm flex items-center justify-between">
+<div>
+<p class="text-sm font-medium text-slate-500">Pending Requests</p>
+<h3 class="text-3xl font-black mt-1">12</h3>
+<p class="text-xs text-primary font-bold mt-2 flex items-center gap-1">
+<span class="material-symbols-outlined text-sm">trending_up</span> +5% from last week
+                            </p>
+</div>
+<div class="h-14 w-14 bg-amber-100 text-amber-600 rounded-full flex items-center justify-center">
+<span class="material-symbols-outlined text-3xl">pending_actions</span>
+</div>
+</div>
+<div class="bg-white dark:bg-background-dark p-6 rounded-xl border border-primary/10 shadow-sm flex items-center justify-between">
+<div>
+<p class="text-sm font-medium text-slate-500">Total Approved</p>
+<h3 class="text-3xl font-black mt-1">145</h3>
+<p class="text-xs text-primary font-bold mt-2 flex items-center gap-1">
+<span class="material-symbols-outlined text-sm">trending_up</span> +12% growth
+                            </p>
+</div>
+<div class="h-14 w-14 bg-primary/20 text-primary rounded-full flex items-center justify-center">
+<span class="material-symbols-outlined text-3xl">verified</span>
+</div>
+</div>
+<div class="bg-white dark:bg-background-dark p-6 rounded-xl border border-primary/10 shadow-sm flex items-center justify-between">
+<div>
+<p class="text-sm font-medium text-slate-500">Rejected Applications</p>
+<h3 class="text-3xl font-black mt-1">8</h3>
+<p class="text-xs text-red-500 font-bold mt-2 flex items-center gap-1">
+<span class="material-symbols-outlined text-sm">trending_down</span> -2% decrease
+                            </p>
+</div>
+<div class="h-14 w-14 bg-red-100 text-red-600 rounded-full flex items-center justify-center">
+<span class="material-symbols-outlined text-3xl">cancel</span>
+</div>
+</div>
+</div>
+<!-- Main Verification Table -->
+<div class="bg-white dark:bg-background-dark rounded-xl border border-primary/10 shadow-sm overflow-hidden">
+<div class="p-6 border-b border-primary/10 flex items-center justify-between">
+<div class="flex items-center gap-4">
+<h4 class="font-bold text-lg">Active Requests</h4>
+<div class="flex bg-background-light dark:bg-slate-800 p-1 rounded-full">
+<button class="px-4 py-1.5 bg-white dark:bg-slate-700 rounded-full text-xs font-bold shadow-sm">All</button>
+<button class="px-4 py-1.5 text-xs font-medium text-slate-500 hover:text-primary transition-colors">Pending</button>
+<button class="px-4 py-1.5 text-xs font-medium text-slate-500 hover:text-primary transition-colors">History</button>
+</div>
+</div>
+<button class="flex items-center gap-2 px-4 py-2 bg-primary/10 text-primary hover:bg-primary/20 rounded-full text-sm font-bold transition-all">
+<span class="material-symbols-outlined text-sm">sync</span>
+                            Refresh Data
+                        </button>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead class="bg-slate-50 dark:bg-slate-800/50">
+<tr>
+<th class="px-6 py-4 text-xs font-bold text-slate-500 uppercase tracking-widest">Nama Masjid / Yayasan</th>
+<th class="px-6 py-4 text-xs font-bold text-slate-500 uppercase tracking-widest">Lokasi</th>
+<th class="px-6 py-4 text-xs font-bold text-slate-500 uppercase tracking-widest">Penanggung Jawab</th>
+<th class="px-6 py-4 text-xs font-bold text-slate-500 uppercase tracking-widest">Status</th>
+<th class="px-6 py-4 text-xs font-bold text-slate-500 uppercase tracking-widest text-right">Aksi</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-primary/5">
+<!-- Row 1 -->
+<tr class="hover:bg-primary/5 transition-colors group">
+<td class="px-6 py-5">
+<div class="flex items-center gap-3">
+<div class="h-10 w-10 bg-primary/10 rounded-xl flex items-center justify-center">
+<span class="material-symbols-outlined text-primary">mosque</span>
+</div>
+<div>
+<p class="font-bold text-slate-800 dark:text-white">Masjid Al-Ikhlas</p>
+<p class="text-xs text-slate-400">Reg: #REG-8821</p>
+</div>
+</div>
+</td>
+<td class="px-6 py-5 text-sm font-medium text-slate-600 dark:text-slate-300">Jakarta Selatan, DKI Jakarta</td>
+<td class="px-6 py-5">
+<p class="text-sm font-bold">Bpk. Ahmad Subarjo</p>
+<p class="text-xs text-slate-400">Ketua Takmir</p>
+</td>
+<td class="px-6 py-5">
+<span class="px-3 py-1 bg-amber-100 text-amber-700 text-xs font-bold rounded-full inline-flex items-center gap-1.5">
+<span class="h-1.5 w-1.5 bg-amber-500 rounded-full"></span>
+                                            Pending
+                                        </span>
+</td>
+<td class="px-6 py-5 text-right">
+<button class="px-5 py-2 bg-primary text-slate-900 font-bold text-xs rounded-full hover:shadow-lg hover:shadow-primary/30 transition-all uppercase tracking-wider">
+                                            View Detail
+                                        </button>
+</td>
+</tr>
+<!-- Row 2 -->
+<tr class="hover:bg-primary/5 transition-colors group">
+<td class="px-6 py-5">
+<div class="flex items-center gap-3">
+<div class="h-10 w-10 bg-primary/10 rounded-xl flex items-center justify-center">
+<span class="material-symbols-outlined text-primary">child_care</span>
+</div>
+<div>
+<p class="font-bold text-slate-800 dark:text-white">Panti Asuhan Kasih Bunda</p>
+<p class="text-xs text-slate-400">Reg: #REG-8822</p>
+</div>
+</div>
+</td>
+<td class="px-6 py-5 text-sm font-medium text-slate-600 dark:text-slate-300">Bandung, Jawa Barat</td>
+<td class="px-6 py-5">
+<p class="text-sm font-bold">Ibu Siti Aminah</p>
+<p class="text-xs text-slate-400">Kepala Yayasan</p>
+</td>
+<td class="px-6 py-5">
+<span class="px-3 py-1 bg-primary/20 text-primary text-xs font-bold rounded-full inline-flex items-center gap-1.5">
+<span class="h-1.5 w-1.5 bg-primary rounded-full"></span>
+                                            Approved
+                                        </span>
+</td>
+<td class="px-6 py-5 text-right">
+<button class="px-5 py-2 bg-primary/10 text-primary border border-primary/20 font-bold text-xs rounded-full hover:bg-primary hover:text-slate-900 transition-all uppercase tracking-wider">
+                                            View Detail
+                                        </button>
+</td>
+</tr>
+<!-- Row 3 -->
+<tr class="hover:bg-primary/5 transition-colors group">
+<td class="px-6 py-5">
+<div class="flex items-center gap-3">
+<div class="h-10 w-10 bg-primary/10 rounded-xl flex items-center justify-center">
+<span class="material-symbols-outlined text-primary">mosque</span>
+</div>
+<div>
+<p class="font-bold text-slate-800 dark:text-white">Masjid Jami' Nurul Iman</p>
+<p class="text-xs text-slate-400">Reg: #REG-8823</p>
+</div>
+</div>
+</td>
+<td class="px-6 py-5 text-sm font-medium text-slate-600 dark:text-slate-300">Surabaya, Jawa Timur</td>
+<td class="px-6 py-5">
+<p class="text-sm font-bold">H. Abdullah Saleh</p>
+<p class="text-xs text-slate-400">Sekretaris Umum</p>
+</td>
+<td class="px-6 py-5">
+<span class="px-3 py-1 bg-red-100 text-red-700 text-xs font-bold rounded-full inline-flex items-center gap-1.5">
+<span class="h-1.5 w-1.5 bg-red-500 rounded-full"></span>
+                                            Rejected
+                                        </span>
+</td>
+<td class="px-6 py-5 text-right">
+<button class="px-5 py-2 bg-primary/10 text-primary border border-primary/20 font-bold text-xs rounded-full hover:bg-primary hover:text-slate-900 transition-all uppercase tracking-wider">
+                                            View Detail
+                                        </button>
+</td>
+</tr>
+<!-- Row 4 -->
+<tr class="hover:bg-primary/5 transition-colors group">
+<td class="px-6 py-5">
+<div class="flex items-center gap-3">
+<div class="h-10 w-10 bg-primary/10 rounded-xl flex items-center justify-center">
+<span class="material-symbols-outlined text-primary">corporate_fare</span>
+</div>
+<div>
+<p class="font-bold text-slate-800 dark:text-white">Yayasan Yatim Sejahtera</p>
+<p class="text-xs text-slate-400">Reg: #REG-8824</p>
+</div>
+</div>
+</td>
+<td class="px-6 py-5 text-sm font-medium text-slate-600 dark:text-slate-300">Medan, Sumatera Utara</td>
+<td class="px-6 py-5">
+<p class="text-sm font-bold">Bp. Rahmad Kurnia</p>
+<p class="text-xs text-slate-400">Pendiri</p>
+</td>
+<td class="px-6 py-5">
+<span class="px-3 py-1 bg-amber-100 text-amber-700 text-xs font-bold rounded-full inline-flex items-center gap-1.5">
+<span class="h-1.5 w-1.5 bg-amber-500 rounded-full"></span>
+                                            Pending
+                                        </span>
+</td>
+<td class="px-6 py-5 text-right">
+<button class="px-5 py-2 bg-primary text-slate-900 font-bold text-xs rounded-full hover:shadow-lg hover:shadow-primary/30 transition-all uppercase tracking-wider">
+                                            View Detail
+                                        </button>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<!-- Pagination -->
+<div class="p-6 border-t border-primary/10 flex items-center justify-between">
+<p class="text-sm text-slate-500">Showing <span class="font-bold">1 - 4</span> of <span class="font-bold">28</span> results</p>
+<div class="flex gap-2">
+<button class="h-10 w-10 rounded-full border border-primary/10 flex items-center justify-center text-slate-400 hover:border-primary hover:text-primary transition-all">
+<span class="material-symbols-outlined">chevron_left</span>
+</button>
+<button class="h-10 w-10 rounded-full bg-primary text-slate-900 font-bold flex items-center justify-center shadow-lg shadow-primary/20">1</button>
+<button class="h-10 w-10 rounded-full border border-primary/10 flex items-center justify-center text-slate-600 hover:border-primary hover:text-primary transition-all font-bold">2</button>
+<button class="h-10 w-10 rounded-full border border-primary/10 flex items-center justify-center text-slate-600 hover:border-primary hover:text-primary transition-all font-bold">3</button>
+<button class="h-10 w-10 rounded-full border border-primary/10 flex items-center justify-center text-slate-400 hover:border-primary hover:text-primary transition-all">
+<span class="material-symbols-outlined">chevron_right</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+</main>
+</div>
+</body></html>

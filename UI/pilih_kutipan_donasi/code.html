@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Pilih Kutipan Donasi</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/icon?family=Material+Icons+Round" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#13ec25",
+                        "primary-dark": "#0eb31c",
+                        "background-light": "#f6f8f6",
+                        "background-dark": "#102212",
+                    },
+                    fontFamily: {
+                        "display": ["Plus Jakarta Sans", "sans-serif"]
+                    },
+                    borderRadius: {"DEFAULT": "1rem", "lg": "2rem", "xl": "3rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+<style>
+        /* Custom scrollbar hiding for clean UI */
+        .hide-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .hide-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-gray-200 flex items-center justify-center min-h-screen font-display antialiased p-4">
+<!-- Mobile Device Frame -->
+<div class="relative w-full max-w-sm h-[800px] bg-background-light dark:bg-background-dark rounded-[2.5rem] shadow-2xl overflow-hidden border-8 border-gray-900 ring-1 ring-gray-900/5">
+<!-- Status Bar Placeholder -->
+<div class="absolute top-0 w-full h-12 z-20 flex justify-between items-center px-6 text-black dark:text-white">
+<div class="text-sm font-semibold">9:41</div>
+<div class="flex gap-2 text-xs">
+<span class="material-icons-round text-sm">signal_cellular_alt</span>
+<span class="material-icons-round text-sm">wifi</span>
+<span class="material-icons-round text-sm">battery_full</span>
+</div>
+</div>
+<!-- Background Content (Simulating the previous screen dimmed) -->
+<div class="absolute inset-0 z-0 opacity-30 bg-cover bg-center" data-alt="blurred mosque interior background" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuDD-4Dji6H5BGM309Dj-o7pOwuuM0Sq1XIxzQKoerxNSpoZWIQG_WUSZFbLLfiRlTKq96KeGkqr7NOnzFP_WQRknsydtgxFXd1vkrNuriPC31YLP91d-Bkz6--TbGuI0kocbFMIXAxD-wHCrfGBpVqOR6KghDPPGicHCKmqz9ykN3Fdo2t7TXFZfrmQ-gWoALIM2y8nL5O1pmsg0usywsIM64JlOsBrgdjHKSnVmchWrsUk4j8DCZvrrTL_ZUYf2NdyMjr1xbdcR9LP');"></div>
+<div class="absolute inset-0 z-10 bg-black/40 backdrop-blur-sm"></div>
+<!-- Bottom Sheet Modal -->
+<div class="absolute bottom-0 w-full h-[85%] bg-background-light dark:bg-background-dark rounded-t-[2.5rem] shadow-[0_-10px_40px_-15px_rgba(0,0,0,0.3)] z-30 flex flex-col transition-transform duration-300 ease-out translate-y-0">
+<!-- Handle & Header -->
+<div class="pt-4 pb-2 px-6 flex flex-col items-center flex-shrink-0">
+<!-- Drag Handle -->
+<div class="w-12 h-1.5 bg-gray-300 dark:bg-gray-600 rounded-full mb-6"></div>
+<!-- Title Row -->
+<div class="w-full flex justify-between items-center mb-2">
+<h2 class="text-xl font-bold text-gray-900 dark:text-white">Pilih Kata-Kata Kebaikan</h2>
+<button class="p-2 rounded-full hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors text-gray-500 dark:text-gray-400">
+<span class="material-icons-round">close</span>
+</button>
+</div>
+<p class="w-full text-sm text-gray-500 dark:text-gray-400">Personalisasi pesan kebaikanmu sebelum berbagi.</p>
+</div>
+<!-- Content Area: Carousel -->
+<div class="flex-1 overflow-y-auto hide-scrollbar py-4">
+<!-- Quote Carousel -->
+<div class="flex overflow-x-auto hide-scrollbar px-6 space-x-4 pb-8 pt-2 snap-x snap-mandatory">
+<!-- Card 1: Selected -->
+<div class="snap-center shrink-0 w-[240px] relative group cursor-pointer">
+<div class="absolute -top-3 -right-3 z-20 bg-primary text-black w-8 h-8 rounded-full flex items-center justify-center shadow-lg transform scale-100 transition-transform">
+<span class="material-icons-round text-lg font-bold">check</span>
+</div>
+<div class="aspect-[4/5] rounded-[2rem] bg-white dark:bg-gray-800 shadow-xl border-[3px] border-primary overflow-hidden relative flex flex-col">
+<!-- Image part -->
+<div class="h-1/2 bg-cover bg-center relative" data-alt="hands holding a coin donation" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuATD2j0OvAU4fVFibTaqlSduT4Cqv4w9LZK6bNwTQxNfpCFlsXwF5NA5fcqfsidJvVHdFlV6YWPSa7h9JUhGU-KMtb0x5dcE0_23efOTDTFBGPlloFO0GaursNZXhLdxjUFCm-oQemnOAlg15VXauDat4s7b_6eM4bcYCKYPeyMsQ3txG3bBGHKxb75io8syDcY9fhX3390acjsbckSBd1RE_XYU7AB8T2bgSTjrBcjSYjP2wMs9rqQilvqP8ecD4M7gKqbv1UMx2qQ');">
+<div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent"></div>
+<div class="absolute bottom-3 left-4 right-4">
+<span class="px-3 py-1 bg-primary/90 text-black text-[10px] font-bold uppercase tracking-wider rounded-full">Sedekah</span>
+</div>
+</div>
+<!-- Text part -->
+<div class="h-1/2 p-5 flex flex-col justify-center bg-background-light dark:bg-background-dark relative">
+<span class="material-icons-round text-primary/40 text-4xl absolute top-2 right-4 rotate-180">format_quote</span>
+<p class="text-gray-900 dark:text-white font-display font-semibold text-lg leading-snug">
+                                    "Sedekah tidak akan mengurangi harta sedikitpun."
+                                </p>
+<p class="text-xs text-gray-500 mt-2 font-medium">- HR. Muslim</p>
+</div>
+</div>
+<p class="text-center mt-3 font-semibold text-gray-900 dark:text-white">Paling Populer</p>
+</div>
+<!-- Card 2 -->
+<div class="snap-center shrink-0 w-[240px] relative group cursor-pointer opacity-70 hover:opacity-100 transition-opacity">
+<div class="aspect-[4/5] rounded-[2rem] bg-white dark:bg-gray-800 shadow-md border-[3px] border-transparent hover:border-gray-200 dark:hover:border-gray-700 overflow-hidden relative flex flex-col">
+<!-- Image part -->
+<div class="h-1/2 bg-cover bg-center relative" data-alt="family sitting together praying" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuCAzcpAElJUr3RG74JpafN9-E_gcFK4BTCuDhiAYGNAGUktq-MQsWLutpQS5qT-wL04qcW2b3wptrSunWbt--xS3igh1o16rjqXPYDXbaPDMKYcoD1dlcwiWDuapOuIdsDz4IGFW5g9obSxOqUmNb8PGftCv2h4haY6njOqZbW_7SfJnijxs5Qum_Z4hYdSVx08gZd6NrW2YrCGXMOfg3LVorgwR9xkZs9CojRoaQaAtkUor5jmCJkeHkVNzlWklPOw_XuvnmqofW-E');">
+<div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent"></div>
+<div class="absolute bottom-3 left-4 right-4">
+<span class="px-3 py-1 bg-white/20 backdrop-blur-md text-white text-[10px] font-bold uppercase tracking-wider rounded-full">Berbakti</span>
+</div>
+</div>
+<!-- Text part -->
+<div class="h-1/2 p-5 flex flex-col justify-center bg-white dark:bg-gray-800 relative">
+<p class="text-gray-600 dark:text-gray-300 font-display font-medium text-lg leading-snug">
+                                    "Doa tulus untuk kedua orang tua adalah wujud cinta abadi."
+                                </p>
+</div>
+</div>
+<p class="text-center mt-3 font-medium text-gray-500">Doa Orang Tua</p>
+</div>
+<!-- Card 3 -->
+<div class="snap-center shrink-0 w-[240px] relative group cursor-pointer opacity-70 hover:opacity-100 transition-opacity">
+<div class="aspect-[4/5] rounded-[2rem] bg-gradient-to-br from-primary/10 to-primary/5 dark:from-primary/5 dark:to-transparent shadow-md border-[3px] border-transparent hover:border-gray-200 dark:hover:border-gray-700 overflow-hidden relative flex flex-col justify-between p-6">
+<div class="absolute top-0 right-0 p-4 opacity-10">
+<img alt="Pattern" class="w-24 h-24" data-alt="islamic geometric pattern watermark" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAqtzlbr6Te7Vkh3hFIe_zzayg5ARqUcZVBE0kgog1Pwluw5Cpstwftxj7Mp9_HLX8Hkppj7NpD9RI8kt-X2vs4QL8e0kbykBUPslDcPRwAjYu-Lmdk5jJnGF16P58ddqEVr9HSx0yGiSr68Hms4c0TEPrr8XWJwjCmQIINVs7Uz4lBO2CeSrZohHfwlv0fg6elr1me2bydbADXDTNEduuMe-VYkPTJZrQJVOtdrcfIXfFupPe80WVDOVq-Wucerd0gj9loOYDtQHpJ"/>
+</div>
+<div class="mt-4">
+<span class="px-3 py-1 bg-green-100 dark:bg-green-900/30 text-green-700 dark:text-green-300 text-[10px] font-bold uppercase tracking-wider rounded-full">Motivasi</span>
+</div>
+<div>
+<h3 class="text-2xl font-bold text-gray-900 dark:text-white mb-2 leading-tight">Semangat<br/>Berbagi</h3>
+<p class="text-sm text-gray-600 dark:text-gray-400">
+                                    Kebahagiaan sejati hadir saat kita mampu membahagiakan orang lain.
+                                </p>
+</div>
+</div>
+<p class="text-center mt-3 font-medium text-gray-500">Inspirasi Pagi</p>
+</div>
+</div>
+<!-- Preview Selected Text (Detail View) -->
+<div class="px-8 mt-2 text-center animate-fade-in">
+<div class="inline-block p-4 rounded-2xl bg-gray-50 dark:bg-gray-800/50 border border-dashed border-gray-300 dark:border-gray-700">
+<p class="text-xs font-bold text-primary mb-1 uppercase tracking-widest">Preview Kutipan</p>
+<p class="text-lg text-gray-800 dark:text-gray-200 font-display italic">
+                            "Sedekah tidak akan mengurangi harta sedikitpun."
+                        </p>
+</div>
+</div>
+</div>
+<!-- Sticky Bottom Action -->
+<div class="p-6 bg-background-light dark:bg-background-dark/95 backdrop-blur-lg border-t border-gray-100 dark:border-gray-800/50">
+<button class="w-full bg-primary hover:bg-primary-dark text-black font-bold text-lg py-4 rounded-full shadow-[0_8px_20px_-6px_rgba(19,236,37,0.4)] transition-all transform hover:scale-[1.02] active:scale-[0.98] flex items-center justify-center gap-3">
+<span>Terapkan &amp; Bagikan</span>
+<span class="material-icons-round">share</span>
+</button>
+</div>
+</div>
+</div>
+</body></html>

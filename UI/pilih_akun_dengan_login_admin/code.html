@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+
+<html lang="id"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#13ec5b",
+                        "background-light": "#f6f8f6",
+                        "background-dark": "#102216",
+                    },
+                    fontFamily: {
+                        "display": ["Inter", "sans-serif"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "1rem",
+                        "lg": "2rem",
+                        "xl": "3rem",
+                        "full": "9999px"
+                    },
+                },
+            },
+        }
+    </script>
+<style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark text-[#0d1b12] font-display min-h-screen flex flex-col">
+<!-- Top App Bar -->
+<div class="flex items-center p-4 pb-2 justify-between">
+<button class="text-[#0d1b12] dark:text-white flex size-12 shrink-0 items-center justify-center hover:bg-primary/10 rounded-full transition-colors">
+<span class="material-symbols-outlined">arrow_back</span>
+</button>
+<h2 class="text-[#0d1b12] dark:text-white text-lg font-bold leading-tight tracking-tight flex-1 text-center pr-12">Pilih Peran Anda</h2>
+</div>
+<!-- Hero Content -->
+<div class="flex flex-col items-center px-4 pt-8 pb-4">
+<div class="w-20 h-20 bg-primary/20 rounded-full flex items-center justify-center mb-6">
+<span class="material-symbols-outlined text-primary text-4xl">volunteer_activism</span>
+</div>
+<h2 class="text-[#0d1b12] dark:text-white tracking-tight text-3xl font-bold leading-tight text-center pb-2">Selamat Datang!</h2>
+<p class="text-[#4c6655] dark:text-gray-400 text-base font-normal leading-relaxed text-center max-w-xs">
+            Silakan pilih peran Anda untuk melanjutkan ke aplikasi dan mulai berbagi kebaikan.
+        </p>
+</div>
+<!-- Role Selection Cards -->
+<div class="flex-1 px-4 space-y-4 max-w-md mx-auto w-full">
+<!-- Donatur Card -->
+<div class="group flex items-stretch justify-between gap-4 rounded-xl bg-white dark:bg-zinc-900/50 p-5 shadow-sm border border-transparent hover:border-primary/30 transition-all cursor-pointer">
+<div class="flex flex-[2_2_0px] flex-col justify-between gap-4">
+<div class="flex flex-col gap-1">
+<p class="text-[#0d1b12] dark:text-white text-lg font-bold leading-tight">Donatur</p>
+<p class="text-[#4c6655] dark:text-gray-400 text-sm font-normal leading-normal">Saya ingin berbagi dan memberikan donasi untuk yang membutuhkan.</p>
+</div>
+<button class="flex min-w-[84px] cursor-pointer items-center justify-center overflow-hidden rounded-full h-9 px-5 flex-row-reverse bg-primary text-black gap-2 text-sm font-semibold leading-normal w-fit shadow-lg shadow-primary/20 hover:scale-105 transition-transform active:scale-95">
+<span class="material-symbols-outlined text-[18px]">chevron_right</span>
+<span class="truncate">Pilih</span>
+</button>
+</div>
+<div class="w-24 h-24 bg-center bg-no-repeat bg-cover rounded-xl shrink-0" data-alt="Happy child receiving help and support" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuD1j1-xMiJ6LpXS21jtCMMKdhWsPIpWsHLSmf84UQ0xC8Y-G5cLi-c9YVibm4U6hO4i3bkg2BrhC0X_NL_UOhKZCFWqgpeSjEtJGzm8ldiIUFWTEUPRB5N2I5LNYO6N-L9AYb6yqo3tlU1QizQFxUn_H3jwjHbp8c2yZY5EP-C1SCfpr8njg36jWLkuYC_1WeobnB8juEAbg9z62PbJ2KsMy3cecc9kZ3z956F8ApsBxdUOTNiWoSmJ3gS3nXjpWg6DwU01xsG0hQRE");'>
+</div>
+</div>
+<!-- Penanggung Jawab Card -->
+<div class="group flex items-stretch justify-between gap-4 rounded-xl bg-white dark:bg-zinc-900/50 p-5 shadow-sm border border-transparent hover:border-primary/30 transition-all cursor-pointer">
+<div class="flex flex-[2_2_0px] flex-col justify-between gap-4">
+<div class="flex flex-col gap-1">
+<p class="text-[#0d1b12] dark:text-white text-lg font-bold leading-tight">Penanggung Jawab</p>
+<p class="text-[#4c6655] dark:text-gray-400 text-sm font-normal leading-normal">Saya mengelola program donasi dan penyaluran bantuan.</p>
+</div>
+<button class="flex min-w-[84px] cursor-pointer items-center justify-center overflow-hidden rounded-full h-9 px-5 flex-row-reverse bg-zinc-100 dark:bg-zinc-800 text-[#0d1b12] dark:text-white gap-2 text-sm font-semibold leading-normal w-fit hover:bg-zinc-200 dark:hover:bg-zinc-700 transition-colors">
+<span class="material-symbols-outlined text-[18px]">chevron_right</span>
+<span class="truncate">Pilih</span>
+</button>
+</div>
+<div class="w-24 h-24 bg-center bg-no-repeat bg-cover rounded-xl shrink-0" data-alt="Team of organizers working together effectively" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuCabVlcl5gG2WaJR94fRxl1edmYn1t_0Wvkq0ADFeCnkNOP2TZELq7sBbc1bEEdvZKULjmTDq9kleplWskjcc3mA9C7cNC3FDwwqIv3UdNFVvGsWeVHuFmo44Tk-ZqyvYbxTHIY7ZU341triNvNQYIghKxvDsQjGA37mSSsJuurZhR2e5gTUU2r_mcT_lRK-j1nTVGKv7LpgZblUzGYaR7HeM7bGBC7MA_JHB43uZGQJBSSTukg6s_ZwFfVEoCiU9x4kKWZkm1_38kE");'>
+</div>
+</div>
+</div>
+<!-- Footer Space and Discrete Admin Link -->
+<div class="mt-auto py-8 flex flex-col items-center gap-4">
+<a class="text-[11px] font-medium text-zinc-400 dark:text-zinc-600 hover:text-primary transition-colors tracking-wide uppercase" href="#">
+            Masuk sebagai Admin
+        </a>
+</div>
+</body></html>

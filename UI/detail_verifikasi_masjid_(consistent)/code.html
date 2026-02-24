@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+
+<html lang="id"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#13ec5b",
+                        "background-light": "#f6f8f6",
+                        "background-dark": "#102216",
+                    },
+                    fontFamily: {
+                        "display": ["Inter"]
+                    },
+                    borderRadius: { "DEFAULT": "1rem", "lg": "2rem", "xl": "3rem", "full": "9999px" },
+                },
+            },
+        }
+    </script>
+<title>Admin Detail Verification - MosqueAdmin</title>
+</head>
+<body class="bg-background-light dark:bg-background-dark font-display text-[#0d1b12]">
+<div class="flex min-h-screen">
+<!-- Sidebar -->
+<aside class="w-64 border-r border-gray-200 bg-white dark:bg-background-dark dark:border-emerald-900/30 hidden lg:flex flex-col">
+<div class="p-6 flex items-center gap-3"><div class="bg-primary size-10 rounded-full flex items-center justify-center text-white">
+<span class="material-symbols-outlined">mosque</span>
+</div>
+<div>
+<h1 class="text-base font-bold leading-tight">MosquePay</h1>
+<p class="text-xs text-gray-500">Admin Central</p>
+</div></div>
+<nav class="flex-1 px-4 space-y-2 mt-4"><a class="flex items-center gap-3 px-4 py-3 text-gray-600 hover:bg-primary/10 hover:text-primary rounded-xl transition-colors" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="text-sm font-medium">Dashboard</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 bg-primary text-white rounded-xl transition-colors" href="#">
+<span class="material-symbols-outlined">verified_user</span>
+<span class="text-sm font-medium">Verifikasi Masjid</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-gray-600 hover:bg-primary/10 hover:text-primary rounded-xl transition-colors" href="#">
+<span class="material-symbols-outlined">campaign</span>
+<span class="text-sm font-medium">Campaign</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-gray-600 hover:bg-primary/10 hover:text-primary rounded-xl transition-colors" href="#">
+<span class="material-symbols-outlined">receipt_long</span>
+<span class="text-sm font-medium">Transaksi</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-gray-600 hover:bg-primary/10 hover:text-primary rounded-xl transition-colors" href="#">
+<span class="material-symbols-outlined">group</span>
+<span class="text-sm font-medium">User</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-gray-600 hover:bg-primary/10 hover:text-primary rounded-xl transition-colors" href="#">
+<span class="material-symbols-outlined">history</span>
+<span class="text-sm font-medium">Audit Log</span>
+</a></nav>
+<div class="p-4 mt-auto"><div class="p-4 bg-emerald-50 dark:bg-emerald-900/10 rounded-xl m-4">
+<p class="text-[10px] font-bold text-primary uppercase tracking-wider mb-2">System Status</p>
+<div class="flex items-center gap-2">
+<div class="size-2 bg-primary rounded-full animate-pulse"></div>
+<span class="text-xs text-gray-600 dark:text-gray-400">All systems operational</span>
+</div>
+</div></div>
+</aside>
+<!-- Main Content -->
+<main class="flex-1 flex flex-col min-w-0 overflow-hidden">
+<!-- Top Header -->
+<header class="h-16 border-b border-gray-200 bg-white dark:bg-background-dark dark:border-emerald-900/30 flex items-center justify-between px-8 sticky top-0 z-10">
+<div class="flex items-center gap-4">
+<h2 class="text-lg font-bold">Detail Verification</h2>
+<span class="px-3 py-1 bg-yellow-100 text-yellow-700 text-xs font-bold rounded-full uppercase tracking-wider">Pending Review</span>
+</div>
+<div class="flex items-center gap-4">
+<div class="relative hidden md:block">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-gray-400 text-sm">search</span>
+<input class="pl-10 pr-4 py-2 bg-gray-100 dark:bg-emerald-900/10 border-none rounded-full text-sm w-64 focus:ring-2 focus:ring-primary" placeholder="Search campaign..." type="text"/>
+</div>
+<button class="p-2 text-gray-500 hover:bg-gray-100 rounded-full relative">
+<span class="material-symbols-outlined">notifications</span>
+<span class="absolute top-2 right-2 size-2 bg-red-500 rounded-full border-2 border-white"></span>
+</button>
+<div class="size-8 rounded-full overflow-hidden bg-gray-200" data-alt="User profile avatar" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuBa9GkrLFdyCUjVwYDECXsfZO_NF5LhUDryGWmT7dFWJ9Dn5KRTe-qHzt7nrx1QHlqW9LlLh6TL0sp887MRd9eh6MjivkIB2m-5yOMUOnskHVuCVOnSbDnlKDCNk331KkK460rNnQYdLDABBjZxlIbYEkc8eDxpw64hUjFa2pD1WckvxL8Jvs9m-QEo723gIZo-gKPa5Hg6Wl8t3BmgE2R73KnmA45lFO9k8JOoZojt9f2Er-XxPtusd4c5V_4dmalgXPdt_t4vEGhq')"></div>
+</div>
+</header>
+<!-- Content Area -->
+<div class="flex-1 overflow-y-auto p-4 md:p-8">
+<!-- Breadcrumbs -->
+<nav class="flex items-center gap-2 text-sm text-gray-500 mb-6">
+<a class="hover:text-primary" href="#">Admin</a>
+<span class="material-symbols-outlined text-xs">chevron_right</span>
+<a class="hover:text-primary" href="#">Verification</a>
+<span class="material-symbols-outlined text-xs">chevron_right</span>
+<span class="text-[#0d1b12] font-medium">Masjid Al-Ikhlas Campaign</span>
+</nav>
+<div class="grid grid-cols-1 xl:grid-cols-3 gap-8">
+<!-- Left Column: Visual Evidence -->
+<div class="xl:col-span-2 space-y-8">
+<!-- Hero Mosque Image -->
+<section class="bg-white dark:bg-emerald-950/20 rounded-xl overflow-hidden border border-gray-100 dark:border-emerald-900/30 shadow-sm">
+<div class="p-6 border-b border-gray-100 dark:border-emerald-900/30 flex items-center justify-between">
+<h3 class="font-bold text-lg flex items-center gap-2">
+<span class="material-symbols-outlined text-primary">image</span>
+                                    Foto Masjid
+                                </h3>
+<button class="text-primary text-sm font-semibold flex items-center gap-1 hover:underline">
+<span class="material-symbols-outlined text-sm">fullscreen</span>
+                                    Lihat Detail
+                                </button>
+</div>
+<div class="aspect-video w-full bg-gray-100 relative group">
+<div class="w-full h-full bg-center bg-cover" data-alt="Photo of the mosque exterior" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuA_HjdwqzWArCQlVB5P36t04VS5R9a-8fR5EiFPDc2cZJmUyW1rtbi237Q5_lBHzVOcUrIUPKcmIHa3EAVLEmDGXR1OfqBojTswPk-LLiNA0Y8TLovXY3BZuYTDaL7m-hHTCRn0BX5OYIWomqw6uKedKG99XRAL23kfPbcPBZSY4NqCqDjqfxsTSANWL3wIoE8EZAUx1vCVbQ4H7dVSR8z5nrcMHP04wrf0z86BcBGw6cSACCf66ha621sbrkDxl5qcPGkiN2skZbv0')"></div>
+</div>
+</section>
+<!-- Identity Verification -->
+<div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+<div class="bg-white dark:bg-emerald-950/20 p-6 rounded-xl border border-gray-100 dark:border-emerald-900/30 shadow-sm">
+<h3 class="font-bold mb-4 flex items-center gap-2">
+<span class="material-symbols-outlined text-primary">person</span>
+                                    Foto Pengurus
+                                </h3>
+<div class="aspect-[4/3] rounded-lg bg-gray-100 overflow-hidden" data-alt="Profile photo of the campaign manager" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuCmWQh8ekw-Z-BWpQikj_Imaw9wZzxeIC7FC53HcGlRPYm3cHxgQa7poHCIpF5t6LE8VwZblHBXV9R-HbDI5RVQAwZFVHFkqluXuSgO6M-_OFaFeP-W0Yi2IlRbBG4jEfwx96OKto0N4F46aSeLCLAET6ierVDP-kMfEg4x8oBLFOii5AErv1nGt659U1P-86rkf-1lbGLF7GptCgLiQQq3WtJhwNfBOD2czx5mYIA7KJzjil6f8-6Hd3gT9YBd1Ep6d9n7Va-ZM6Fx')"></div>
+</div>
+<div class="bg-white dark:bg-emerald-950/20 p-6 rounded-xl border border-gray-100 dark:border-emerald-900/30 shadow-sm">
+<h3 class="font-bold mb-4 flex items-center gap-2 text-red-600">
+<span class="material-symbols-outlined">badge</span>
+                                    KTP Pengurus
+                                </h3>
+<div class="aspect-[4/3] rounded-lg bg-gray-100 overflow-hidden relative group cursor-zoom-in">
+<div class="w-full h-full bg-center bg-cover" data-alt="Identity card of the campaign manager" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuCz3FgDCCXyBSZv5fAixLPVIO_MmV7xY_Tvd8cGYX4jlvHgA4qq0WjVXuh7nEgvnxKDDEc25VULY7dnjTDubZmPjpNa9q3WbVrB6nkMDHDrk7MNV5a6ekFsmobww38MfKI5g-IQHPlqwwtQfgwj_fFDlImmGVcZNOKc5z8CZSh1ORT_10G1-LlrTyItDlwDsx_7P8brUEn5f6Ywv6JjgMxzbmv0WRr8KPR1J2znLh0QOBedxpLBJcDA3qiowz1jyz1FtSZDOO0Y0aXO')"></div>
+<div class="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 flex items-center justify-center transition-opacity">
+<span class="text-white font-medium flex items-center gap-2">
+<span class="material-symbols-outlined">zoom_in</span> Periksa KTP
+                                        </span>
+</div>
+</div>
+</div>
+</div>
+<!-- Campaign Narrative -->
+<section class="bg-white dark:bg-emerald-950/20 p-6 rounded-xl border border-gray-100 dark:border-emerald-900/30 shadow-sm">
+<h3 class="font-bold mb-4 flex items-center gap-2">
+<span class="material-symbols-outlined text-primary">description</span>
+                                Narasi Campaign
+                            </h3>
+<div class="prose prose-sm dark:prose-invert max-w-none text-gray-600 dark:text-gray-300 leading-relaxed">
+<p class="mb-4">Masjid Al-Ikhlas yang terletak di pedalaman Jawa Barat saat ini memerlukan renovasi mendesak pada bagian atap dan area wudhu. Sejak berdiri 15 tahun lalu, belum ada perbaikan besar yang dilakukan. Saat musim hujan tiba, kegiatan ibadah sering terganggu karena kebocoran di banyak titik.</p>
+<p>Dana yang terkumpul akan digunakan untuk penggantian genteng, pemasangan plafon baru, dan revitalisasi tempat wudhu agar lebih layak dan higienis bagi jamaah. Kami berharap melalui campaign ini, jamaah dapat beribadah dengan lebih khusyuk dan nyaman.</p>
+</div>
+</section>
+</div>
+<!-- Right Column: Info & Actions -->
+<div class="space-y-8">
+<!-- Location Card -->
+<section class="bg-white dark:bg-emerald-950/20 p-6 rounded-xl border border-gray-100 dark:border-emerald-900/30 shadow-sm">
+<h3 class="font-bold mb-4 flex items-center gap-2">
+<span class="material-symbols-outlined text-primary">location_on</span>
+                                Lokasi &amp; Koordinat
+                            </h3>
+<div class="space-y-4">
+<div class="bg-gray-50 dark:bg-background-dark p-3 rounded-lg border border-gray-100 dark:border-emerald-900/20">
+<p class="text-xs text-gray-500 uppercase font-bold tracking-wider mb-1">Alamat Lengkap</p>
+<p class="text-sm font-medium">Jl. Mawar No. 123, Desa Sukamaju, Kec. Cililin, Bandung Barat, Jawa Barat 40562</p>
+</div>
+<div class="h-32 rounded-lg bg-gray-200 overflow-hidden bg-cover bg-center" data-alt="Map location preview" data-location="Bandung Barat" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuAzdBjrWX4hH_pu_Xiw5mgpYKKMnYOFzo4gPfHwqhzSm_WfkTxqkvCLEij8V3eK89Q_uwxkybI_98EcDZ66sYsZZeUH4WJC3rv0jUaIVHHbFjX2XwnB9su3y3f3kNRAJNNsdCS-iazNltBSH30dVi1btt1JaVxuZhMOpVi1TDqifLoZZZk_heOSdywuG9nqeeHyvNqf4Q0YqDJ6s_FGWeKj7jYJidR654l9wlfppBrR7kgD6DMQRfRmKeWKpv8iNI4oBhANI0IGyqYE')"></div>
+<div class="flex items-center justify-between text-sm">
+<span class="text-gray-500">Koordinat:</span>
+<code class="bg-primary/10 text-primary px-2 py-0.5 rounded font-mono">-6.9472, 107.4529</code>
+</div>
+</div>
+</section>
+<!-- Financial Details -->
+<section class="bg-white dark:bg-emerald-950/20 p-6 rounded-xl border border-gray-100 dark:border-emerald-900/30 shadow-sm">
+<h3 class="font-bold mb-4 flex items-center gap-2">
+<span class="material-symbols-outlined text-primary">payments</span>
+                                Detail Keuangan
+                            </h3>
+<div class="space-y-4">
+<div>
+<p class="text-xs text-gray-500 mb-1">Target Dana</p>
+<p class="text-2xl font-black text-primary">Rp 150.000.000</p>
+</div>
+<div class="pt-4 border-t border-gray-100 dark:border-emerald-900/20">
+<p class="text-xs text-gray-500 mb-2">Rekening Penerima</p>
+<div class="flex items-center justify-between bg-gray-50 dark:bg-background-dark p-3 rounded-lg">
+<div>
+<p class="text-xs font-bold text-gray-400">Bank Syariah Indonesia</p>
+<p class="text-sm font-bold tracking-wider">712 3456 789</p>
+<p class="text-[10px] text-gray-500">a.n. PANITIA PEMBANGUNAN MASJID AL-IKHLAS</p>
+</div>
+<button class="text-primary">
+<span class="material-symbols-outlined">content_copy</span>
+</button>
+</div>
+</div>
+</div>
+</section>
+<!-- Decision Panel -->
+<section class="bg-white dark:bg-emerald-950/20 p-6 rounded-xl border-2 border-primary/20 shadow-xl shadow-primary/5 sticky top-20">
+<h3 class="font-bold mb-4 flex items-center gap-2">
+<span class="material-symbols-outlined text-primary">gavel</span>
+                                Panel Keputusan
+                            </h3>
+<div class="mb-6">
+<label class="block text-sm font-semibold text-gray-700 dark:text-gray-300 mb-2">Catatan Verifikasi</label>
+<textarea class="w-full bg-gray-50 dark:bg-background-dark border-gray-200 dark:border-emerald-900/30 rounded-xl text-sm focus:ring-primary focus:border-primary placeholder:text-gray-400" placeholder="Tulis alasan jika menolak atau instruksi tambahan..." rows="4"></textarea>
+</div>
+<div class="grid grid-cols-2 gap-3">
+<button class="flex items-center justify-center gap-2 py-3 bg-red-50 text-red-600 border border-red-200 hover:bg-red-100 rounded-full font-bold transition-all">
+<span class="material-symbols-outlined text-lg">cancel</span>
+                                    Reject
+                                </button>
+<button class="flex items-center justify-center gap-2 py-3 bg-primary text-[#0d1b12] hover:shadow-lg hover:shadow-primary/20 rounded-full font-bold transition-all">
+<span class="material-symbols-outlined text-lg">check_circle</span>
+                                    Approve
+                                </button>
+</div>
+<p class="mt-4 text-[10px] text-center text-gray-400 uppercase tracking-widest font-bold">Pastikan semua data telah valid sebelum memproses</p>
+</section>
+</div>
+</div>
+</div>
+</main>
+</div>
+</body></html>

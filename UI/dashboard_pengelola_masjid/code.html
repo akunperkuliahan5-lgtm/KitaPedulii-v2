@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="id"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Dashboard Pengelola Ringkas</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              colors: {
+                "primary": "#13ec5b",
+                "background-light": "#f6f8f6",
+                "background-dark": "#102216",
+              },
+              fontFamily: {
+                "display": ["Inter"]
+              },
+              borderRadius: {"DEFAULT": "1rem", "lg": "2rem", "xl": "3rem", "full": "9999px"},
+            },
+          },
+        }
+    </script>
+<style>.no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }.no-scrollbar {
+            -ms-overflow-style: none;scrollbar-width: none;}
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark font-display text-gray-800 antialiased min-h-screen flex justify-center bg-gray-50">
+<div class="w-full max-w-md bg-background-light dark:bg-background-dark min-h-screen relative flex flex-col shadow-2xl overflow-hidden mx-auto">
+<header class="pt-12 pb-6 px-6 bg-white dark:bg-[#152e1d] sticky top-0 z-10 shadow-sm rounded-b-lg">
+<div class="flex items-center space-x-4">
+<div class="relative">
+<img alt="Mosque Logo" class="w-16 h-16 rounded-full object-cover border-2 border-primary p-0.5" data-alt="Green mosque dome logo" src="https://lh3.googleusercontent.com/aida-public/AB6AXuApDDOQGQHfKUzqYhVkAW7KZxlv4YxSUxM2b_snEjVZ8Bj0AF3D1M50KCST3dTq3kYsJGLucQfNV87JQwmPNwlHPDs4Un4h_OlR9OuLD8KoY-1o3VsloJ4K0avqKe5ZRCzWtXODNozJYG-tXUEnwfrmKbjnr0EILXSuPakL_4yB5len3Sj0Et-sP2EaLPVoMXjZ3p2cMwkVCNXsxQStIFqNCt27-q66_rZ0tPa293GLjLtNnUfNIBNMmUSrRGz5mmzuvp5mSFZnejXy"/>
+<div class="absolute bottom-0 right-0 bg-primary text-white rounded-full p-1 border-2 border-white dark:border-[#152e1d] flex items-center justify-center w-6 h-6">
+<span class="material-icons text-[14px]">check</span>
+</div>
+</div>
+<div class="flex-1">
+<h1 class="text-xl font-bold text-gray-900 dark:text-white">Masjid Al-Ikhlas</h1>
+<div class="flex items-center mt-1">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-primary/20 text-green-800 dark:text-green-200">
+<span class="material-icons text-[14px] mr-1 text-primary">verified</span>
+                            Terverifikasi
+                        </span>
+</div>
+</div>
+<button class="p-2 rounded-full hover:bg-gray-100 dark:hover:bg-white/10 transition-colors">
+<span class="material-icons text-gray-500 dark:text-gray-300">notifications_none</span>
+</button>
+</div>
+</header>
+<main class="flex-1 px-6 pb-24 overflow-y-auto no-scrollbar">
+<div class="mt-6 bg-white dark:bg-[#152e1d] rounded-lg p-6 shadow-sm border border-gray-100 dark:border-white/5 relative overflow-hidden group">
+<div class="absolute -right-6 -top-6 w-32 h-32 bg-primary/10 rounded-full blur-2xl group-hover:bg-primary/20 transition-all duration-500"></div>
+<div class="relative z-10">
+<p class="text-sm font-medium text-gray-500 dark:text-gray-400">Total Dana Terkumpul</p>
+<div class="mt-2 flex items-baseline">
+<span class="text-3xl font-bold text-gray-900 dark:text-white tracking-tight">Rp 450.500.000</span>
+</div>
+<div class="mt-6 flex items-center justify-between">
+<div class="flex flex-col">
+<span class="text-xs text-gray-400 dark:text-gray-500 mb-1">Tersedia untuk ditarik</span>
+<span class="text-sm font-semibold text-gray-700 dark:text-gray-300">Rp 120.000.000</span>
+</div>
+<button class="bg-primary hover:bg-[#0fd651] text-white px-6 py-3 rounded-full font-semibold shadow-lg shadow-primary/30 flex items-center transform transition active:scale-95">
+<span class="material-icons mr-2 text-lg">account_balance_wallet</span>
+                            Tarik Dana
+                        </button>
+</div>
+</div>
+</div>
+<div class="grid grid-cols-1 gap-4 mt-6">
+<button class="bg-white dark:bg-[#152e1d] p-5 rounded-xl shadow-sm border border-gray-100 dark:border-white/5 flex flex-row items-center gap-4 hover:bg-gray-50 dark:hover:bg-white/5 transition-colors group">
+<div class="w-14 h-14 rounded-full bg-blue-100 dark:bg-blue-900/30 flex items-center justify-center text-blue-600 dark:text-blue-400 group-hover:scale-105 transition-transform">
+<span class="material-icons text-2xl">analytics</span>
+</div>
+<div class="flex flex-col items-start">
+<span class="text-base font-semibold text-gray-800 dark:text-gray-100">Laporan Donasi</span>
+<span class="text-xs text-gray-500 dark:text-gray-400 text-left">Lihat detail statistik dan data donatur</span>
+</div>
+<span class="material-icons ml-auto text-gray-300 group-hover:text-primary transition-colors">chevron_right</span>
+</button>
+<button class="bg-white dark:bg-[#152e1d] p-5 rounded-xl shadow-sm border border-gray-100 dark:border-white/5 flex flex-row items-center gap-4 hover:bg-gray-50 dark:hover:bg-white/5 transition-colors group">
+<div class="w-14 h-14 rounded-full bg-orange-100 dark:bg-orange-900/30 flex items-center justify-center text-orange-600 dark:text-orange-400 group-hover:scale-105 transition-transform">
+<span class="material-icons text-2xl">qr_code_scanner</span>
+</div>
+<div class="flex flex-col items-start">
+<span class="text-base font-semibold text-gray-800 dark:text-gray-100">QR Code Masjid</span>
+<span class="text-xs text-gray-500 dark:text-gray-400 text-left">Kelola dan unduh kode QR donasi</span>
+</div>
+<span class="material-icons ml-auto text-gray-300 group-hover:text-primary transition-colors">chevron_right</span>
+</button>
+</div>
+<div class="h-20"></div>
+</main>
+<div class="absolute bottom-24 right-6 z-20">
+<button class="w-16 h-16 bg-primary rounded-full shadow-lg shadow-primary/40 flex items-center justify-center text-white hover:scale-105 transition-transform active:scale-95 group relative">
+<span class="material-icons text-4xl group-hover:rotate-90 transition-transform duration-300">add</span>
+</button>
+</div>
+<nav class="absolute bottom-0 w-full bg-white dark:bg-[#152e1d] border-t border-gray-200 dark:border-white/5 pb-5 pt-3 px-6 z-10">
+<ul class="grid grid-cols-4 items-end">
+<li class="flex flex-col items-center justify-end">
+<a class="flex flex-col items-center justify-center w-full" href="#">
+<div class="h-8 w-16 bg-green-100 dark:bg-green-900/30 rounded-full flex items-center justify-center mb-1">
+<span class="material-icons text-primary text-[24px]">home</span>
+</div>
+<span class="text-[12px] font-semibold text-primary">Beranda</span>
+</a>
+</li>
+<li class="flex flex-col items-center justify-end">
+<a class="flex flex-col items-center justify-center w-full group" href="#">
+<div class="h-8 w-16 bg-transparent rounded-full flex items-center justify-center mb-1 group-hover:bg-gray-50 dark:group-hover:bg-white/5 transition-colors">
+<span class="material-symbols-outlined text-gray-400 group-hover:text-gray-600 dark:text-gray-400 dark:group-hover:text-gray-200 text-[24px]">history</span>
+</div>
+<span class="text-[12px] font-medium text-gray-400 group-hover:text-gray-600 dark:text-gray-400 dark:group-hover:text-gray-200">Riwayat</span>
+</a>
+</li>
+<li class="flex flex-col items-center justify-end">
+<a class="flex flex-col items-center justify-center w-full group" href="#">
+<div class="h-8 w-16 bg-transparent rounded-full flex items-center justify-center mb-1 group-hover:bg-gray-50 dark:group-hover:bg-white/5 transition-colors">
+<span class="material-symbols-outlined text-gray-400 group-hover:text-gray-600 dark:text-gray-400 dark:group-hover:text-gray-200 text-[24px]">bookmark_border</span>
+</div>
+<span class="text-[12px] font-medium text-gray-400 group-hover:text-gray-600 dark:text-gray-400 dark:group-hover:text-gray-200">Simpan</span>
+</a>
+</li>
+<li class="flex flex-col items-center justify-end">
+<a class="flex flex-col items-center justify-center w-full group" href="#">
+<div class="h-8 w-16 bg-transparent rounded-full flex items-center justify-center mb-1 group-hover:bg-gray-50 dark:group-hover:bg-white/5 transition-colors">
+<span class="material-icons text-gray-400 group-hover:text-gray-600 dark:text-gray-400 dark:group-hover:text-gray-200 text-[24px]">person_outline</span>
+</div>
+<span class="text-[12px] font-medium text-gray-400 group-hover:text-gray-600 dark:text-gray-400 dark:group-hover:text-gray-200">Akun</span>
+</a>
+</li>
+</ul>
+</nav>
+</div>
+</body></html>

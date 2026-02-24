@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="id"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Profil Donatur Amanah</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Spline+Sans:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/icon?family=Material+Icons+Round" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script>
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#ec9213",
+                        "primary-dark": "#d6810c", // Slightly darker for text contrast
+                        "background-light": "#f8f7f6",
+                        "background-dark": "#221a10",
+                        "surface-light": "#ffffff",
+                        "surface-dark": "#2d2418",
+                        "active-nav-bg": "#dcfce7", // Light green for active nav pill
+                        "active-nav-text": "#16a34a", // Green for active nav icon/text
+                    },
+                    fontFamily: {
+                        "display": ["Spline Sans", "sans-serif"]
+                    },
+                    borderRadius: { "DEFAULT": "1rem", "lg": "2rem", "xl": "3rem", "full": "9999px" },
+                },
+            },
+        }
+    </script>
+<style>.islamic-pattern {
+            background-color: transparent;
+            background-image: radial-gradient(#ec9213 1px, transparent 1px), radial-gradient(#ec9213 1px, transparent 1px);
+            background-position: 0 0, 20px 20px;
+            background-size: 40px 40px;
+            opacity: 0.05;
+        }.no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark font-display text-gray-800 dark:text-gray-100 antialiased min-h-screen flex flex-col relative overflow-hidden">
+<div class="absolute inset-0 islamic-pattern pointer-events-none z-0"></div>
+<main class="flex-1 relative z-10 overflow-y-auto no-scrollbar pb-24">
+<header class="pt-12 pb-8 px-6 flex flex-col items-center text-center">
+<div class="relative mb-4 group">
+<div class="absolute inset-0 bg-primary rounded-full blur-md opacity-20 group-hover:opacity-30 transition-opacity"></div>
+<img alt="Portrait of a smiling man" class="w-28 h-28 rounded-full object-cover border-4 border-white dark:border-surface-dark shadow-xl relative z-10" data-alt="Portrait of a smiling man" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCemypKjTJodPE-k0qzs9ClEj7wZENlRzfNg4CYF1ADk7L6Qj3kD5d4hFq2HvMnNQIL0k48ZlsJXoecndr4hUuT2izIlB_6JiU5cDp8Yw6YKRN8LTLryhf2Qf8rJqqKx_xt3kpVOecnExhf2wBAoyis60fCvngJykWM241MNATj1G8tFcO4793dA0o1Fls_vsDZNmAlAhFnvxaQTjGXTyLIg6Jf-kxsO3ZP_NdNA1X_oSRT_I8WlUUAP7xjISeGi8DcpfAJKqjQnYhR"/>
+<div class="absolute bottom-1 right-1 bg-green-500 w-5 h-5 rounded-full border-2 border-white dark:border-surface-dark z-20"></div>
+</div>
+<h1 class="text-2xl font-bold text-gray-900 dark:text-white mb-1">Ahmad Fulan</h1>
+<div class="flex items-center gap-2 mb-4">
+<span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold bg-primary/10 text-primary-dark dark:text-primary">
+<span class="material-icons-round text-sm mr-1">verified</span>
+                    Pahlawan Kebaikan
+                </span>
+</div>
+<div class="w-full max-w-xs bg-white dark:bg-surface-dark rounded-full p-4 shadow-sm border border-gray-100 dark:border-white/5 flex flex-col gap-2">
+<div class="flex justify-between items-center text-sm font-medium">
+<span class="text-gray-500 dark:text-gray-400">Level 5</span>
+<span class="text-primary">Dermawan Sejati</span>
+</div>
+<div class="w-full bg-gray-100 dark:bg-gray-700 rounded-full h-2.5 overflow-hidden">
+<div class="bg-primary h-2.5 rounded-full" style="width: 75%"></div>
+</div>
+<p class="text-xs text-gray-400 text-left">500 poin lagi menuju Level 6</p>
+</div>
+</header>
+<section class="px-5 mb-8">
+<div class="bg-white dark:bg-surface-dark rounded-xl shadow-lg border border-gray-100 dark:border-white/5 p-6 relative overflow-hidden">
+<div class="absolute -top-10 -right-10 w-32 h-32 bg-primary/5 rounded-full blur-2xl"></div>
+<h2 class="text-lg font-bold mb-6 flex items-center gap-2">
+<span class="material-icons-round text-primary">analytics</span>
+                    Statistik Kebaikan
+                </h2>
+<div class="grid grid-cols-3 gap-2 text-center divide-x divide-gray-100 dark:divide-white/10">
+<div class="flex flex-col items-center px-1">
+<div class="w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center text-primary mb-2">
+<span class="material-icons-round">account_balance_wallet</span>
+</div>
+<span class="text-[10px] uppercase tracking-wider text-gray-400 font-semibold mb-1">Total Donasi</span>
+<span class="text-sm font-bold text-gray-900 dark:text-white">Rp 12.5jt</span>
+</div>
+<div class="flex flex-col items-center px-1">
+<div class="w-10 h-10 rounded-full bg-green-500/10 flex items-center justify-center text-green-600 mb-2">
+<span class="material-icons-round">mosque</span>
+</div>
+<span class="text-[10px] uppercase tracking-wider text-gray-400 font-semibold mb-1">Masjid</span>
+<span class="text-sm font-bold text-gray-900 dark:text-white">15</span>
+</div>
+<div class="flex flex-col items-center px-1">
+<div class="w-10 h-10 rounded-full bg-blue-500/10 flex items-center justify-center text-blue-600 mb-2">
+<span class="material-icons-round">volunteer_activism</span>
+</div>
+<span class="text-[10px] uppercase tracking-wider text-gray-400 font-semibold mb-1">Panti</span>
+<span class="text-sm font-bold text-gray-900 dark:text-white">8</span>
+</div>
+</div>
+</div>
+</section>
+<section class="px-5">
+<div class="flex justify-between items-end mb-4">
+<h3 class="text-lg font-bold text-gray-900 dark:text-white">Riwayat Donasi</h3>
+<button class="text-sm text-primary font-medium hover:text-primary-dark transition-colors">Lihat Semua</button>
+</div>
+<div class="space-y-4">
+<div class="bg-white dark:bg-surface-dark rounded-xl p-4 shadow-sm border border-gray-100 dark:border-white/5 flex gap-4 items-center group active:scale-[0.98] transition-transform">
+<div class="w-16 h-16 shrink-0 rounded-lg overflow-hidden relative">
+<img alt="Mosque renovation construction site" class="w-full h-full object-cover" data-alt="Mosque renovation construction site" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAsp3kZp87BE065_ea-wVb9i4v98YC959kxTmTt5-L7VvChyWq-oNS5LR-TDTgTKFW6vcUzm8IthLLwb0tyXEhosfobzzQ_ID3chOHaiuaUc2skThr29pJT6_nHfvT_8UVsRwwgzRhLv1Cb86OGrjQwHAbaBWMj0ibIbfl9P1UX0b07bSNm_K6bPRgUstT_2UESyJX9owf9JAKywWV0HhRDyY4IGKMXL89CqlABpffafc6LvNWCrlkdvVOxDhrhtaOJjCR-Hv3wP8u1"/>
+</div>
+<div class="flex-1 min-w-0">
+<h4 class="text-sm font-bold text-gray-900 dark:text-white truncate mb-1">Renovasi Masjid Al-Ikhlas</h4>
+<div class="flex items-center text-xs text-gray-500 mb-2">
+<span class="material-icons-round text-[12px] mr-1">event</span>
+                            20 Okt 2023
+                        </div>
+<div class="flex items-center justify-between">
+<span class="text-sm font-semibold text-primary">Rp 500.000</span>
+<span class="px-2 py-0.5 rounded-full bg-green-100 text-green-700 text-[10px] font-bold uppercase tracking-wide dark:bg-green-900/30 dark:text-green-400">Berhasil</span>
+</div>
+</div>
+</div>
+<div class="bg-white dark:bg-surface-dark rounded-xl p-4 shadow-sm border border-gray-100 dark:border-white/5 flex gap-4 items-center group active:scale-[0.98] transition-transform">
+<div class="w-16 h-16 shrink-0 rounded-lg overflow-hidden relative">
+<img alt="Food distribution box" class="w-full h-full object-cover" data-alt="Food distribution box" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDuhSPDHS-Gvis4RsSoGGzK-g6qXeA_P6oi-j2EtO84Q898tdJ2J-bTfwtDlpqa_WQhhxLTOU1rfKacfXnDelXDlBJc09kA2vW46PU6F5WX6EkvISAywNbpjZke8rFYn6n6ESbNY8hxaH-Uxz_YcByn_4ZTE2vSVAqdoiVmUo71y5advUO4Q8b8vCvrMnjjuNZpkOAEf4otqOk8rj1yAOQ1dNOs3vmFYIur7DBzsqsy9loOCTBZNpz_3WvGfh3IdIq-kKzTzO4nufUD"/>
+</div>
+<div class="flex-1 min-w-0">
+<h4 class="text-sm font-bold text-gray-900 dark:text-white truncate mb-1">Sedekah Jumat Berkah</h4>
+<div class="flex items-center text-xs text-gray-500 mb-2">
+<span class="material-icons-round text-[12px] mr-1">event</span>
+                            13 Okt 2023
+                        </div>
+<div class="flex items-center justify-between">
+<span class="text-sm font-semibold text-primary">Rp 100.000</span>
+<span class="px-2 py-0.5 rounded-full bg-green-100 text-green-700 text-[10px] font-bold uppercase tracking-wide dark:bg-green-900/30 dark:text-green-400">Berhasil</span>
+</div>
+</div>
+</div>
+<div class="bg-white dark:bg-surface-dark rounded-xl p-4 shadow-sm border border-gray-100 dark:border-white/5 flex gap-4 items-center group active:scale-[0.98] transition-transform">
+<div class="w-16 h-16 shrink-0 rounded-lg overflow-hidden relative">
+<img alt="Orphanage children studying" class="w-full h-full object-cover" data-alt="Orphanage children studying" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCH31RY_GlkHsZGWI9cgyEJwaU-Na2bWg8RXaUMOZg87Cq0rpcuRiTW5_ndAyNjeYpqb2fih9OcRAZ2s-Aae3xm6NL1qK6fSZPMPdiFYPeriPxg8qwA7dxs7LUvSoMDA07uuQFK2NGC0mL_tpYJbn1dtBQzUoYkjdJa4zp__eaiMeCMqxn9uss10hIJYqn7shO7U_QAfpYYuhyjnmoH6GcUn7Wr8t7wnZJ-Mjp2PZvnRYBVEpwuClEZ-ndd9SDUeOBIDGhiBjWhCMAa"/>
+</div>
+<div class="flex-1 min-w-0">
+<h4 class="text-sm font-bold text-gray-900 dark:text-white truncate mb-1">Bantuan Yatim Piatu</h4>
+<div class="flex items-center text-xs text-gray-500 mb-2">
+<span class="material-icons-round text-[12px] mr-1">event</span>
+                            01 Okt 2023
+                        </div>
+<div class="flex items-center justify-between">
+<span class="text-sm font-semibold text-primary">Rp 250.000</span>
+<span class="px-2 py-0.5 rounded-full bg-green-100 text-green-700 text-[10px] font-bold uppercase tracking-wide dark:bg-green-900/30 dark:text-green-400">Berhasil</span>
+</div>
+</div>
+</div>
+</div>
+<div class="mt-6 text-center px-8">
+<p class="text-xs text-gray-400 italic">"Tidak akan berkurang harta karena sedekah." - HR. Muslim</p>
+</div>
+</section>
+<div class="h-8"></div> 
+</main>
+<nav class="fixed bottom-0 left-0 right-0 bg-white dark:bg-surface-dark border-t border-gray-100 dark:border-white/5 pb-6 pt-2 px-6 z-50">
+<div class="flex justify-between items-end">
+<a class="group flex flex-col items-center gap-1 w-full relative" href="#">
+<div class="flex flex-col items-center justify-center w-full">
+<div class="w-full bg-active-nav-bg rounded-full py-1.5 flex justify-center items-center mb-1">
+<span class="material-icons-round text-2xl text-active-nav-text">home</span>
+</div>
+<span class="text-[11px] font-semibold text-active-nav-text">Beranda</span>
+</div>
+</a>
+<a class="group flex flex-col items-center gap-1 w-full text-gray-400 hover:text-gray-600 dark:hover:text-gray-200 transition-colors pb-1" href="#">
+<span class="material-icons-round text-2xl">history</span>
+<span class="text-[11px] font-medium">Riwayat</span>
+</a>
+<a class="group flex flex-col items-center gap-1 w-full text-gray-400 hover:text-gray-600 dark:hover:text-gray-200 transition-colors pb-1" href="#">
+<span class="material-icons-round text-2xl">bookmark_border</span>
+<span class="text-[11px] font-medium">Simpan</span>
+</a>
+<a class="group flex flex-col items-center gap-1 w-full text-gray-400 hover:text-gray-600 dark:hover:text-gray-200 transition-colors pb-1" href="#">
+<span class="material-icons-round text-2xl">person_outline</span>
+<span class="text-[11px] font-medium">Akun</span>
+</a>
+</div>
+</nav>
+
+</body></html>
